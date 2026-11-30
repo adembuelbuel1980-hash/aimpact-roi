@@ -7,7 +7,7 @@
   <meta name="description" content="Aimpact unterstützt KMU in Zürich mit Digitalmarketing, Local SEO, Webdesign und KI-Automatisierung. Jetzt kostenlosen Maps-Check anfragen.">
   <link rel="canonical" href="https://aimpact.ch/">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#101010">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FJJD9PCMZ3"></script>
@@ -160,16 +160,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{
-      --black:#0a0a0a;
-      --black-2:#111;
+      --black:#101010;
+      --black-2:#181818;
       --white:#f6f4ee;
       --paper:#ece9df;
-      --gold:#c9a84c;
+      --gold:#d6b56e;
       --muted:#a7a39a;
       --line:rgba(255,255,255,.12);
       --line-dark:rgba(10,10,10,.13);
-      --max:1180px;
-      --radius:18px;
+      --max:1120px;
+      --radius:12px;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
@@ -188,7 +188,7 @@
     .skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--white);outline-offset:3px}
     #main-content{scroll-margin-top:85px}
     button,input,textarea,select{font:inherit}
-    .wrap{width:min(calc(100% - 40px),var(--max));margin:auto}
+    .wrap{width:min(calc(100% - clamp(40px,6vw,64px)),var(--max));margin:auto}
     .eyebrow{
       margin:0 0 18px;
       color:var(--gold);
@@ -208,7 +208,7 @@
 
     header{
       position:sticky;top:0;z-index:30;
-      background:rgba(10,10,10,.87);
+      background:rgba(16,16,16,.95);
       backdrop-filter:blur(16px);
       border-bottom:1px solid var(--line);
     }
@@ -239,10 +239,12 @@
     .check-alternative a{color:var(--gold);font-weight:750;text-underline-offset:4px}
     .check-alternative a:hover{color:#dfbd5e}
 
-    .hero{padding:90px 0 80px;overflow:hidden}
-    .hero h1 span{color:var(--gold)}
-    .hero .lead{margin-top:24px;max-width:680px}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+    .hero{padding:96px 0 64px}
+    .hero h1{font-size:clamp(2.625rem,5.65vw,4.5rem);line-height:1.05;overflow-wrap:anywhere}
+    .hero h1 span{display:block;color:var(--gold)}
+    .hero .lead{margin-top:24px;max-width:55ch;color:#c1bbb0;font-size:clamp(1.0625rem,1.6vw,1.125rem)}
+    .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:32px}
+    .hero-actions a{min-height:44px}
     .platforms{
       display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:22px;border-top:1px solid var(--line);
     }
@@ -265,10 +267,13 @@
     .service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
     .why-grid{grid-template-columns:repeat(3,1fr)}
     .audience-grid{grid-template-columns:minmax(0,1fr)}
-    .service-grid.service-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .leistungen .lead{margin-top:18px}
-    .leistungen .service-grid{margin-top:32px}
-    .leistungen .service-cta{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;color:var(--gold);font-weight:750;text-underline-offset:5px}
+    .leistungen{padding-top:0}
+    .leistungen .service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+    .leistungen .card{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,3vw,32px)}
+    .leistungen .card h3{font-size:clamp(1.75rem,3.2vw,2.25rem)}
+    .leistungen .card p{font-size:1.0625rem;color:#c1bbb0;max-width:55ch;margin-bottom:12px}
+    .leistungen .service-cta{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;padding-top:4px;color:var(--gold);font-weight:750;text-underline-offset:5px}
+    @media(max-width:767px){.leistungen .service-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
     .leistungen .service-cta:hover{color:#dfbd5e}
     .pilot-price{font-size:1.7rem;margin-top:20px}
     .pilot-price del{color:var(--muted);font-size:.92rem;font-weight:400;margin-left:10px}
@@ -356,14 +361,13 @@
       .section-head,.check-inner{grid-template-columns:1fr;gap:28px}
       .section-head .lead{justify-self:start}
       .search-grid{grid-template-columns:repeat(2,1fr)}
-      .service-grid,.service-grid.service-grid-4{grid-template-columns:1fr}
+      .service-grid{grid-template-columns:1fr}
       .why-grid,.audience-grid{grid-template-columns:1fr}
       .step{grid-template-columns:60px 1fr}
       .step p{grid-column:2}
       .seo-strip .wrap{align-items:flex-start;flex-direction:column}
     }
     @media(max-width:720px){
-      .wrap{width:min(calc(100% - 28px),var(--max))}
       header{position:sticky}
       .menu-btn{display:block}
       .nav-links{
@@ -372,8 +376,7 @@
       }
       .nav-links.open{display:flex}
       .nav-links .btn{width:100%}
-      .hero{padding:78px 0 58px}
-      section{padding:72px 0}
+      section{padding:64px 0}
       .search-grid,.service-grid,.check-list{grid-template-columns:1fr}
       .platforms{margin-top:38px}
       .footer-grid{flex-direction:column;align-items:flex-start}
@@ -383,15 +386,22 @@
       *{transition:none!important}
     }
   
-    .hero-inner{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:center}
-    .founder-card{padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--black-2);text-align:center;min-width:0}
-    .founder-card img{width:180px;height:180px;object-fit:cover;object-position:center 20%;border:2px solid var(--gold);border-radius:50%;margin:0 auto 18px}
-    .founder-card p{color:#bdb9b0;margin-top:8px}
-    .hero-how{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);text-underline-offset:5px}
-    .hero-email{display:inline-block;margin-top:16px;color:#d1cec6;text-underline-offset:5px}
-    @media(max-width:899px){.hero-inner{grid-template-columns:minmax(0,1fr);gap:28px}.hero{padding:40px 0 48px}.founder-card{display:flex;text-align:left;align-items:center;gap:16px;padding:16px}.founder-card img{width:72px;height:72px;margin:0;flex:none}.hero-actions{align-items:center}.hero h1{overflow-wrap:normal}}
+    .hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(24px,5vw,64px);align-items:center}
+    .founder-card{padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--black-2);text-align:center;min-width:0}
+    .founder-card img{width:128px;height:128px;object-fit:cover;object-position:center 20%;border:2px solid var(--gold);border-radius:50%;margin:0 auto 16px}
+    .founder-card h2{font-size:1.75rem;letter-spacing:normal}
+    .founder-card p{color:#c1bbb0;margin-top:4px}
+    .hero-how,.founder-card a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);text-underline-offset:5px}
+    .pilot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:center}
+    @media(max-width:899px){
+      .hero-inner{grid-template-columns:minmax(0,1fr)}
+      .hero{padding:48px 0}
+      .founder-card{display:flex;text-align:left;align-items:center;gap:16px;padding:16px}
+      .founder-card img{width:72px;height:72px;margin:0;flex:none}
+    }
+    @media(max-width:360px){.hero h1{font-size:2.25rem}}
+    @media(max-width:767px){.pilot-grid{grid-template-columns:minmax(0,1fr)}}
 
-  
     .about-compact{padding-block:64px;border-top:1px solid var(--line);background:#101010}
     .about-compact-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:start}
     .about-compact-inner h2{font-size:clamp(1.8rem,3vw,2.75rem)}
@@ -404,6 +414,7 @@
     .maps-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
     .maps-form-grid label{display:block;font-weight:700;margin-bottom:6px}
     .maps-form-grid input{width:100%;min-width:0;padding:13px;border:1px solid #777;border-radius:9px;background:#202020;color:var(--white)}
+    .maps-form-grid input:focus-visible,.maps-consent input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     .maps-consent{display:flex;gap:10px;align-items:flex-start;margin:20px 0;color:#d1cec6}
     .maps-consent input{flex:none;width:20px;height:20px;margin-top:4px}
     #maps-request-status{min-height:1.7em;margin-top:16px;color:#e3d7ae}
@@ -461,30 +472,38 @@
       <div class="wrap hero-inner">
         <div>
           <p class="eyebrow">Digital Marketing &amp; AI Agency · Zürich</p>
-          <h1>Mehr Kunden. <span>Weniger Handarbeit.</span></h1>
-          <p class="lead">Ich helfe Restaurants und Cafés in Zürich, bei Google und Google Maps besser gefunden zu werden, mehr Gästeanfragen zu erhalten und Reservationswege zu vereinfachen. Mit Digitalmarketing und KI-Lösungen unterstütze ich dich dabei, Zeit zu sparen und deinen Betrieb digital weiterzuentwickeln.</p>
+          <h1>Mehr Kundenanfragen. <span>Weniger Routinearbeit.</span></h1>
+          <p class="lead">Ich helfe Unternehmen in Zürich, online besser gefunden zu werden und wiederkehrende Aufgaben mit KI zu automatisieren.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#maps-anfrage">Gratis Maps-Check anfragen</a>
+            <a class="btn btn-primary" href="mailto:info@aimpact.ch?subject=Aimpact%20Projektanfrage">Projekt besprechen</a>
+            <a class="hero-how" href="#leistungen">Leistungen ansehen</a>
           </div>
-          <p class="muted" style="margin-top:16px;font-size:.88rem">Kostenlos · Unverbindlich · Direkt von Adem</p>
         </div>
         <aside class="founder-card" aria-label="Dein Ansprechpartner">
-          <img src="/assets/adem-buelbuel-founder.jpg" alt="Adem Bülbül, Gründer von Aimpact" width="180" height="180" decoding="async" fetchpriority="high">
-          <div><h2 style="font-size:1.35rem;letter-spacing:normal">Adem Bülbül</h2><p>Gründer von Aimpact. Ich kenne den Gastronomiealltag aus eigener Erfahrung. Mit Aimpact helfe ich Restaurants und Cafés, bei Google besser gefunden zu werden, mehr Gästeanfragen zu gewinnen und ihre digitalen Abläufe mit KI zu vereinfachen.</p><p><a href="https://maps.app.goo.gl/1RRbuTja7Wb4h2Lr5?g_st=ic" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-underline-offset:4px">Mein Google-Profil ansehen</a></p></div>
+          <img src="/assets/adem-buelbuel-founder.jpg" alt="Adem Bülbül, Gründer von Aimpact" width="128" height="128" decoding="async" fetchpriority="high">
+          <div>
+            <h2>Adem Bülbül</h2>
+            <p>Gründer von Aimpact</p>
+            <a href="https://maps.app.goo.gl/1RRbuTja7Wb4h2Lr5?g_st=ic" target="_blank" rel="noopener noreferrer">Mein Google-Profil ansehen</a>
+          </div>
         </aside>
       </div>
     </section>
 
     <section class="leistungen" id="leistungen" aria-labelledby="leistungen-title">
       <div class="wrap">
-        <p class="eyebrow">Leistungen</p>
-        <h2 id="leistungen-title">Digitalmarketing und KI für Unternehmen.</h2>
-        <p class="lead">Ich verbinde Marketingstrategie mit praktischer Umsetzung. Der Einstieg sind ausgewählte Pilotprojekte in Zürich.</p>
-        <div class="service-grid service-grid-4">
-          <article class="card"><p class="card-number">01</p><h3>Digitalmarketing</h3><p>SEO, SEA, Social Media und Content Marketing.</p><a class="service-cta" href="mailto:info@aimpact.ch?subject=Aimpact%20Projektanfrage%3A%20Digitalmarketing">Projekt anfragen →</a></article>
-          <article class="card"><p class="card-number">02</p><h3>KI &amp; Automatisierung</h3><p>KI-Assistenten und automatisierte Abläufe für wiederkehrende Anfragen und Prozesse.</p><a class="service-cta" href="mailto:info@aimpact.ch?subject=Aimpact%20Projektanfrage%3A%20KI%20und%20Automatisierung">Projekt anfragen →</a></article>
-          <article class="card"><p class="card-number">03</p><h3>Webdesign &amp; Sichtbarkeit</h3><p>Websites, Google-Präsenz und Sichtbarkeit in KI-Suchsystemen.</p><a class="service-cta" href="mailto:info@aimpact.ch?subject=Aimpact%20Projektanfrage%3A%20Webdesign%20und%20Sichtbarkeit">Projekt anfragen →</a></article>
-          <article class="card"><p class="card-number">04</p><h3>Strategie &amp; Beratung</h3><p>Marketingkonzepte, Zielgruppenanalysen, messbare Ziele und verständliche Auswertungen.</p><a class="service-cta" href="mailto:info@aimpact.ch?subject=Aimpact%20Projektanfrage%3A%20Strategie%20und%20Beratung">Projekt anfragen →</a></article>
+        <h2 id="leistungen-title">Leistungen</h2>
+        <div class="service-grid">
+          <article class="card">
+            <h3>Digital Marketing</h3>
+            <p>Besser bei Google gefunden werden und aus Website-Besuchen mehr Anfragen gewinnen. Von der Marketingstrategie bis zur Umsetzung mit SEO, Google Ads, Social Media, Content und Webdesign.</p>
+            <a class="service-cta" href="mailto:info@aimpact.ch?subject=Aimpact%20Projektanfrage%3A%20Digitalmarketing">Marketingprojekt anfragen</a>
+          </article>
+          <article class="card">
+            <h3>KI &amp; Automatisierung</h3>
+            <p>Wiederkehrende Aufgaben wie die Beantwortung häufiger Fragen oder die Bearbeitung von Anfragen vereinfachen. Ich zeige dir, welche Abläufe sich eignen, und setze sie mit dir um.</p>
+            <a class="service-cta" href="mailto:info@aimpact.ch?subject=Aimpact%20Projektanfrage%3A%20KI%20und%20Automatisierung">KI-Projekt anfragen</a>
+          </article>
         </div>
       </div>
     </section>
@@ -496,13 +515,13 @@
 </div></section>
 
     <section id="nachvollziehbar" style="padding:65px 0">
-<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:32px;align-items:center">
+<div class="wrap pilot-grid">
 <div>
 <p class="eyebrow">Pilotphase · Zürich-Nord</p>
 <h2>3 Pilot-Betriebe gesucht.</h2>
 <p class="lead" style="margin-top:16px">Ich baue meine ersten Fallstudien auf. Dafür suche ich drei Restaurants und Cafés in Schwamendingen, Oerlikon und Umgebung, die den Maps-Sprint zum Vorzugspreis durchlaufen.</p>
 <p style="color:var(--gold);font-weight:750;margin-top:22px">3 Pilotplätze vorgesehen</p>
-<a class="btn btn-primary" href="#maps-anfrage" style="margin-top:16px">Pilotplatz anfragen</a>
+<a class="btn btn-primary" href="#maps-anfrage" style="margin-top:16px">Gratis Maps-Check für den Pilotplatz</a>
 </div>
 <aside class="card" aria-label="Leistungen und Konditionen der Pilotphase" style="border-color:var(--gold);padding:28px">
 <p class="eyebrow" style="margin:0 0 12px">Du bekommst</p>
@@ -583,7 +602,7 @@
     <div class="wrap footer-grid">
       <div>
         <a class="brand" href="#main-content" aria-label="Aimpact - zur Startseite"><img class="brand-logo" src="/assets/aimpact-logo.svg" width="54" height="54" alt="" decoding="async"><span class="brand-name">Aimpact</span></a>
-        <p class="copyright">Mehr Kunden. Weniger Handarbeit.</p>
+        <p class="copyright">Mehr Kundenanfragen. Weniger Routinearbeit.</p>
         <p class="copyright">© <span id="year"></span> Aimpact · Zürich</p>
       </div>
       <div class="footer-links">

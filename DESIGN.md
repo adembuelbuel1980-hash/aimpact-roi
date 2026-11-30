@@ -1,30 +1,30 @@
-# Aimpact — Design system (current source baseline)
+# Aimpact — Homepage design system
 
-Documented from the existing index.html; these are starting constraints, not a claim that Impeccable has generated a design.
+The homepage presents Digital Marketing and AI & Automation as equal service areas. The Zurich North restaurant pilot has its own section and conversion path.
 
 ## Brand tokens
-- Background: `#0a0a0a`
-- Surface: `#111111`
+- Background: `#101010`
+- Surface: `#181818`
 - Foreground: `#f6f4ee`
 - Light section: `#f6f4ee`
 - Light paper alternative: `#ece9df`
-- Accent gold: `#c9a84c`
+- Accent gold: `#d6b56e`
 - Muted: `#a7a39a`
-- Content max-width: `1180px`
-- Card radius: `18px`
+- Content max-width: `1120px`
+- Card radius: `12px`
 
 ## Typography
-Current stack: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif. Body 16px, line-height 1.65. Main H1 uses clamp(2.8rem, 6.1vw, 5.5rem), H2 clamp(2rem, 3.8vw, 3.45rem). Prefer clear hierarchy rather than decorative type.
+Current stack: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif. Body 16px, line-height 1.65. Headings use Cormorant Garamond with Georgia as fallback. The homepage title scales from 2.625rem to 4.5rem, with a 2.25rem adjustment on screens up to 360px.
 
 ## Layout / components
 - Dark sticky top navigation, gold primary action, dark outlined secondary actions.
 - Broad editorial sections; use white sections to break the dark canvas.
-- Bordered cards, three-step process, FAQ details/summary, founder image.
-- Breakpoints currently at 900px, 720px, 600px, plus 899px.
+- The founder portrait sits beside the introduction on desktop and below it on tablet and mobile.
+- The two service cards share the same width from 768px and stack on smaller screens. The pilot uses the same breakpoint.
 - Native HTML landing page with inline CSS and small JavaScript handlers.
 
 ## Interaction rules
-- One primary conversion goal: personal Maps check; technical website check is a text-link alternative.
+- “Projekt besprechen” opens the existing project email route. The navigation and pilot section link to the existing personal Maps-check form. The technical website check remains a text link.
 - Visible focus outlines; minimum 44px touch targets where practical.
 - Respect `prefers-reduced-motion: reduce`; animations should be subtle and never block content.
 - Mobile layout must avoid text overflow and horizontal scrolling.

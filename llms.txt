@@ -1,12 +1,13 @@
 # Aimpact
 
-> Digital Marketing & AI Agency in Zürich, Schweiz. Digitalmarketing, Local SEO, Webdesign, KI-Automatisierung und Beratung für Unternehmen.
+> Digitalmarketing, Local SEO, Webdesign und KI-Automatisierung für lokale KMU in Zürich, Schweiz. Aimpact bietet einen kostenlosen persönlichen Maps-Check sowie einen 90-Tage Maps-Sprint für Gastronomiebetriebe an. Regionaler Fokus des Restaurant-Piloten: Zürich-Nord.
 
-## Angebote und Informationen
-- [Startseite](https://aimpact.ch/): Leistungen, Gratis Maps-Check und 90-Tage Maps-Sprint.
-- [Local SEO für Gastronomie](https://aimpact.ch/local-seo-gastronomie-zuerich.html): Leistungen und häufige Fragen.
+## Leistungen und Kontakt
+- [Startseite](https://aimpact.ch/): Digitalmarketing, KI-Automatisierung, Webdesign und Maps-Angebote.
+- [Local SEO für Gastronomie](https://aimpact.ch/local-seo-gastronomie-zuerich.html): Google Maps, Bewertungen, Website und KI-Sichtbarkeit.
+- [Gratis Maps-Check anfragen](https://aimpact.ch/#maps-anfrage): persönliche Anfrage.
 - [Google-Check für Restaurants](https://aimpact.ch/google-check-restaurants.html): kostenlose Checkliste.
 - [Technischer Website-Check](https://check.aimpact.ch/website-check)
-- [Impressum](https://aimpact.ch/impressum.html)
+- [Impressum](https://aimpact.ch/impressum.html): Anbieterinformationen.
 
 Kontakt: info@aimpact.ch

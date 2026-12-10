@@ -29,8 +29,11 @@ def totals(rows):
     impressions = sum(r["impressions"] for r in rows)
     return clicks, impressions, 100 * clicks / impressions if impressions else None
 
-def fmt(value):
-    return "—" if value is None else f"{value:.2f} %" if isinstance(value, float) else str(value)
+def fmt_count(value):
+    return f"{value:.0f}" if isinstance(value, float) and value.is_integer() else str(value)
+
+def fmt_ctr(value):
+    return "—" if value is None else f"{value:.2f} %"
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -59,12 +62,12 @@ def main():
             for name, ai in [("Google Web gesamt", False), ("Google KI-Suche", True)]:
                 rows = query(session, site, a, b, ai)
                 c, i, ctr = totals(rows)
-                sections.append(f"<p>{label} · {name}: {fmt(c)} Klicks | {fmt(i)} Impressionen | CTR {fmt(ctr)}</p>")
+                sections.append(f"<p>{label} · {name}: {fmt_count(c)} Klicks | {fmt_count(i)} Impressionen | CTR {fmt_ctr(ctr)}</p>")
         for dimension in ["page", "country", "device"]:
             rows = query(session, site, start, end, True, [dimension])
             sections.append("<h3>KI: " + dimension + " (max. 25 Zeilen)</h3><table><tr><th>Wert</th><th>Klicks</th><th>Impressionen</th></tr>")
             for row in rows:
-                sections.append("<tr><td>" + html.escape(str(row["keys"][0])) + "</td><td>" + str(row["clicks"]) + "</td><td>" + str(row["impressions"]) + "</td></tr>")
+                sections.append("<tr><td>" + html.escape(str(row["keys"][0])) + "</td><td>" + fmt_count(row["clicks"]) + "</td><td>" + fmt_count(row["impressions"]) + "</td></tr>")
             sections.append("</table>")
         if args.instagram and len(sites) == 1:
             sections.append("<p>Instagram: keine passende verifizierte Property gefunden.</p>")

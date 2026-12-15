@@ -33,3 +33,9 @@ Current stack: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFon
 ## Do not
 - Introduce generic purple-blue gradients, decorative icon grids, ornamental glassmorphism, excessive card nesting, intrusive popups or animations.
 - Replace proof with invented testimonials, case studies, business metrics or AI visibility guarantees.
+
+## Hero, Proof und Pilot (Klassen-Präfix `hp-`)
+- Eigene Tokens, auf `.hp` begrenzt: Papier `#F2EDE3`, Text `#101010`, Akzent `#B8935A`, Sekundärtext `#4A4640`.
+- Schriften: Fraunces (Headlines), Instrument Sans (Text), JetBrains Mono (Labels, Zahlen).
+- Akzent `#B8935A` nie als Text auf Papier (Kontrast 2.45:1). Nur als Fläche mit dunklem Text, als Linie oder auf Schwarz (6.67:1).
+- Platzhalter in eckigen Klammern (`.hp-ph`) bleiben sichtbar, bis echte Werte vorliegen. Kundenstimmen bleiben `hidden`, bis drei echte, freigegebene Stimmen da sind.

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aimpact – Mehr Reservationen über Google Maps</title>
+  <meta name="description" content="Für Restaurants und Cafés in Oerlikon, Schwamendingen und Umgebung: Gratis Maps-Check und 90-Tage-Sprint für dein Google-Profil.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <style>
+    /* ---------- Tokens ---------- */
+    :root{
+      --bg:#F2EDE3;          /* Papier */
+      --ink:#101010;         /* Text */
+      --accent:#B8935A;      /* Gold: nur als Fläche, Linie oder auf Dunkel (Kontrast auf Papier 2.45:1) */
+      --ink-soft:#4A4640;    /* Sekundärtext, 7.9:1 auf Papier */
+      --rule:rgba(16,16,16,.16);
+      --f-head:"Fraunces",Georgia,"Times New Roman",serif;
+      --f-body:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      --wrap:1200px;
+      --gut:20px;
+      --space-section:88px;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--f-body);text-rendering:optimizeLegibility}
+    img{display:block;max-width:100%;height:auto}
+    a{color:inherit}
+    h1,h2,h3{font-family:var(--f-head);font-weight:400;margin:0;letter-spacing:-.015em;font-variation-settings:"opsz" 144}
+    p{margin:0}
+    ul{margin:0;padding:0;list-style:none}
+    .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+    .label{font:500 .75rem/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+    [hidden]{display:none!important}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* Fokus: gut sichtbar auf Papier und auf Dunkel */
+    :focus{outline:none}
+    :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
+    .dark :focus-visible{outline-color:var(--accent)}
+
+    .skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:10;text-decoration:none}
+    .skip:focus{top:12px}
+
+    /* Platzhalter: bewusst sichtbar, bis echte Werte eingesetzt sind */
+    .ph{font-family:var(--f-mono);font-size:.85em;font-weight:400;letter-spacing:0;background:rgba(184,147,90,.18);outline:1px dashed var(--ink-soft);outline-offset:1px;padding:0 .25em;border-radius:2px;white-space:normal}
+    .dark .ph{background:rgba(184,147,90,.22);outline-color:var(--accent)}
+
+    /* ---------- Buttons ---------- */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 24px;font:600 1rem/1.2 var(--f-body);text-decoration:none;border-radius:2px;border:1.5px solid var(--ink);transition:background-color .2s ease,color .2s ease}
+    .btn-primary{background:var(--ink);color:var(--bg)}
+    .btn-primary:hover{background:#2a2a2a}
+    .btn-accent{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+    .btn-accent:hover{background:#c9a56c}
+    .link-arrow{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+    .link-arrow:hover{text-decoration-thickness:2px}
+    .link-arrow span[aria-hidden]{font-family:var(--f-mono)}
+
+    /* ---------- Kopfzeile ---------- */
+    .top{border-bottom:1px solid var(--rule)}
+    .top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
+    .logo{font:500 1.05rem/1 var(--f-mono);letter-spacing:.32em;text-decoration:none;padding:12px 0}
+    .top-cta{font:500 .8rem/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:1.5px solid var(--accent);padding:12px 0 4px}
+
+    /* ---------- Hero ---------- */
+    .hero{padding:44px 0 var(--space-section)}
+    .hero-grid{display:grid;gap:44px}
+    .hero .label{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--ink-soft)}
+    .hero .label i{font-style:normal;color:var(--accent)}
+    .hero h1{margin-top:22px;font-size:clamp(2.6rem,10.5vw,5.6rem);line-height:1.02;max-width:12ch}
+    .hero h1 em{font-style:italic}
+    .hero-sub{margin-top:24px;font-size:1.1875rem;line-height:1.55;max-width:34rem}
+    .hero-actions{margin-top:34px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+    .hero-actions .btn{width:100%}
+    .trust{margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);display:grid;gap:8px;font-size:.95rem;color:var(--ink-soft)}
+    .trust strong{color:var(--ink);font-weight:600}
+    .stars{font-family:var(--f-mono);letter-spacing:.1em;color:var(--ink)}
+
+    .portrait{margin:0}
+    .portrait .frame{position:relative;isolation:isolate}
+    .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;background:#1a1a1a}
+    .portrait .frame::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--accent);z-index:-1}
+    .portrait figcaption{margin-top:26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink-soft)}
+    .portrait figcaption strong{font-weight:500;color:var(--ink)}
+    .portrait figcaption a{min-height:44px;display:inline-flex;align-items:center}
+
+    /* ---------- Proof ---------- */
+    .proof{padding:0 0 var(--space-section)}
+    .proof-head{border-top:1.5px solid var(--ink);padding-top:18px;display:grid;gap:12px}
+    .proof-head h2{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;max-width:20ch}
+    .metrics{margin-top:36px;display:grid;grid-template-columns:1fr}
+    .metric{padding:24px 0;border-top:1px solid var(--rule);display:grid;gap:6px}
+    .metric:first-child{border-top:0;padding-top:0}
+    .metric .num{font:400 clamp(2.6rem,9vw,3.6rem)/1 var(--f-head);font-variation-settings:"opsz" 144}
+    .metric .num .ph{font-size:.45em;vertical-align:middle}
+    .metric p{color:var(--ink-soft);max-width:28ch}
+    .metric .label{color:var(--ink)}
+    .rating .stars{font-size:1.1rem}
+
+    .check-list{margin-top:56px;display:grid;gap:28px}
+    .check-list h3{font-size:1.6rem;line-height:1.2}
+    .check-list ol{margin:0;padding:0;list-style:none;counter-reset:c}
+    .check-list li{counter-increment:c;display:grid;grid-template-columns:3.2rem 1fr;gap:4px;padding:14px 0;border-top:1px solid var(--rule)}
+    .check-list li::before{content:counter(c,decimal-leading-zero);font:500 .85rem/1.9 var(--f-mono);color:var(--ink-soft)}
+
+    .quotes{margin-top:64px;display:grid;gap:36px}
+    .quotes blockquote{margin:0;padding-top:20px;border-top:1px solid var(--rule)}
+    .quotes blockquote p{font:400 1.35rem/1.4 var(--f-head)}
+    .quotes cite{display:block;margin-top:14px;font-style:normal}
+
+    /* ---------- Pilot ---------- */
+    .dark{background:var(--ink);color:var(--bg)}
+    .pilot{padding:var(--space-section) 0}
+    .pilot-grid{display:grid;gap:44px}
+    .pilot .label{color:var(--accent)}
+    .pilot h2{margin-top:18px;font-size:clamp(2.2rem,8vw,3.9rem);line-height:1.05;max-width:14ch}
+    .pilot-lead{margin-top:22px;max-width:32rem;color:#D9D3C7}
+    .deadline{margin-top:26px;display:inline-flex;gap:10px;align-items:baseline;padding:10px 14px;border:1px solid rgba(242,237,227,.28)}
+    .price-card{border:1px solid rgba(242,237,227,.28);padding:28px 22px}
+    .price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px}
+    .price-now{font:400 clamp(3rem,13vw,4.4rem)/1 var(--f-head);font-variation-settings:"opsz" 144}
+    .price-was{font:400 1rem/1 var(--f-mono);color:#BDB6A8}
+    .price-was del{text-decoration-thickness:1.5px}
+    .price-note{margin-top:10px;color:#BDB6A8;font-size:.95rem}
+    .guarantee{margin-top:26px;padding-top:20px;border-top:1px solid rgba(242,237,227,.2);display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+    .guarantee .mark{width:34px;height:34px;border:1.5px solid var(--accent);border-radius:50%;display:grid;place-items:center;font:500 .8rem/1 var(--f-mono);color:var(--accent)}
+    .guarantee strong{display:block;font-weight:600}
+    .guarantee p{color:#D9D3C7;margin-top:4px;font-size:.95rem}
+    .price-card .btn{margin-top:28px;width:100%}
+    .fine{margin-top:14px;font-size:.85rem;color:#BDB6A8}
+
+    /* ---------- Sprint + Check (Ziele der CTAs) ---------- */
+    .sprint,.check{padding:var(--space-section) 0}
+    .section-head{display:grid;gap:12px;max-width:40rem}
+    .section-head h2{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1}
+    .section-head p:not(.label){color:var(--ink-soft)}
+    .phases{margin-top:40px;display:grid;gap:0}
+    .phase{padding:22px 0;border-top:1px solid var(--rule);display:grid;gap:8px}
+    .phase h3{font-size:1.5rem}
+    .phase p{color:var(--ink-soft)}
+    .check{border-top:1px solid var(--rule)}
+    .form{margin-top:36px;display:grid;gap:18px;max-width:40rem}
+    .field{display:grid;gap:6px}
+    .field label{font-weight:600;font-size:.95rem}
+    .field input{font:inherit;color:var(--ink);background:#FBF8F2;border:1.5px solid #6E6A62;border-radius:2px;min-height:50px;padding:10px 12px;width:100%}
+    .field input:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+    .consent{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-size:.95rem}
+    .consent input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ink)}
+    .hint{font-size:.9rem;color:var(--ink-soft)}
+    #check-status{min-height:1.5em;font-weight:600}
+    .foot{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:.9rem;color:var(--ink-soft)}
+    .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+    .foot a{min-height:44px;display:inline-flex;align-items:center}
+
+    /* ---------- Tablet ab 768px ---------- */
+    @media (min-width:768px){
+      :root{--gut:40px;--space-section:120px}
+      .hero{padding-top:72px}
+      .hero-actions{flex-direction:row;align-items:center;gap:28px}
+      .hero-actions .btn{width:auto}
+      .portrait{max-width:440px}
+      .hero h1{font-size:clamp(3.2rem,6.2vw,5rem)}
+      .trust{grid-template-columns:auto 1fr;gap:24px;align-items:center}
+      .proof-head{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:baseline}
+      .metrics{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+      .metric{padding:28px 0}
+      .metric:nth-child(2){border-top:0;padding-top:0}
+      .check-list{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px}
+      .quotes{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+      .phases{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+      .phase{border-top:1.5px solid var(--ink)}
+      .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+      .price-card{padding:36px 32px}
+    }
+    @media (min-width:1024px){
+      .hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:end}
+      .portrait{max-width:none}
+    }
+    /* ---------- Desktop ab 1100px ---------- */
+    @media (min-width:1100px){
+      :root{--space-section:144px}
+      .hero{padding-top:96px}
+      .hero-grid{gap:80px}
+      .metrics{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px}
+      .metric{border-top:0;padding:0 0 0 24px;border-left:1px solid var(--rule)}
+      .metric:first-child{padding-left:0;border-left:0}
+      .pilot-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:80px;align-items:start}
+    }
+    @media (max-width:767px){
+      .form-row{display:grid;gap:18px}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="Aimpact Startseite">AIMPACT</a>
+      <a class="top-cta" href="#maps-check">Gratis Maps-Check</a>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="label"><span>Google Maps für Gastronomie</span><i aria-hidden="true">/</i><span>Oerlikon · Schwamendingen</span></p>
+          <h1 id="hero-title">Mehr Reservationen über <em>Google Maps.</em></h1>
+          <p class="hero-sub">Für Restaurants und Cafés in Zürich-Nord: Ich bringe dein Google-Profil in 90 Tagen auf Stand, damit Gäste dich finden und direkt reservieren.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#maps-check">Gratis Maps-Check anfordern</a>
+            <a class="link-arrow" href="#maps-sprint">So läuft der 90-Tage-Sprint <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="trust">
+            <!-- TODO: echte Werte aus dem Google-Profil einsetzen -->
+            <p><span class="stars" aria-hidden="true">★★★★★</span> <strong>Google-Bewertung <span class="ph">[X,X]</span></strong> von <span class="ph">[XX]</span> Bewertungen</p>
+            <p>Persönliche Antwort innert 24 Stunden.</p>
+          </div>
+        </div>
+
+        <figure class="portrait">
+          <div class="frame"><img src="/assets/adem-buelbuel-founder.jpg" width="900" height="1200"
+               alt="Adem Bülbül, Gründer von Aimpact, mit verschränkten Armen vor dunklem Hintergrund"
+               decoding="async" fetchpriority="high"></div>
+          <figcaption class="label">
+            <span><strong>Adem Bülbül</strong> · Gründer</span>
+            <a href="https://maps.app.goo.gl/1RRbuTja7Wb4h2Lr5?g_st=ic" target="_blank" rel="noopener noreferrer">Google-Profil<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= PROOF ================= -->
+    <section class="proof" aria-labelledby="proof-title">
+      <div class="wrap">
+        <div class="proof-head">
+          <p class="label">Nachweis</p>
+          <h2 id="proof-title">Zahlen, die du selbst nachprüfen kannst.</h2>
+        </div>
+
+        <!-- TODO: nur echte, belegbare Werte einsetzen. Was nicht belegt ist, Element löschen. -->
+        <ul class="metrics">
+          <li class="metric rating">
+            <p class="label">Google-Bewertung</p>
+            <p class="num"><span class="ph">[X,X]</span></p>
+            <p><span class="stars" aria-hidden="true">★★★★★</span> aus <span class="ph">[XX]</span> Bewertungen</p>
+          </li>
+          <li class="metric">
+            <p class="label">Kennzahl 1</p>
+            <p class="num"><span class="ph">[Wert]</span></p>
+            <p><span class="ph">[echte Kennzahl 1, z.&nbsp;B. Profilaufrufe vorher/nachher, mit Zeitraum]</span></p>
+          </li>
+          <li class="metric">
+            <p class="label">Kennzahl 2</p>
+            <p class="num"><span class="ph">[Wert]</span></p>
+            <p><span class="ph">[echte Kennzahl 2]</span></p>
+          </li>
+          <li class="metric">
+            <p class="label">Kennzahl 3</p>
+            <p class="num"><span class="ph">[Wert]</span></p>
+            <p><span class="ph">[echte Kennzahl 3]</span></p>
+          </li>
+        </ul>
+
+        <div class="check-list">
+          <h3>Das prüfe ich im Gratis Maps-Check.</h3>
+          <ol>
+            <li>Dein Google-Unternehmensprofil: Kategorien, Öffnungszeiten, Fotos, Angaben.</li>
+            <li>Drei lokale Suchbegriffe, die deine Gäste wirklich eingeben.</li>
+            <li>Drei Mitbewerber in deiner Umgebung im direkten Vergleich.</li>
+            <li>Drei Prioritäten, die du sofort angehen kannst.</li>
+          </ol>
+        </div>
+
+        <!-- Kundenstimmen: bleibt ausgeblendet, bis drei echte Stimmen mit Einverständnis vorliegen.
+             Zum Einblenden das Attribut "hidden" entfernen und Platzhalter ersetzen. -->
+        <div class="quotes" hidden>
+          <blockquote>
+            <p>„[echte Kundenstimme 1]“</p>
+            <cite class="label">[Vorname Name] · [Betrieb, Quartier]</cite>
+          </blockquote>
+          <blockquote>
+            <p>„[echte Kundenstimme 2]“</p>
+            <cite class="label">[Vorname Name] · [Betrieb, Quartier]</cite>
+          </blockquote>
+          <blockquote>
+            <p>„[echte Kundenstimme 3]“</p>
+            <cite class="label">[Vorname Name] · [Betrieb, Quartier]</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PILOTANGEBOT ================= -->
+    <section class="pilot dark" id="pilot" aria-labelledby="pilot-title">
+      <div class="wrap pilot-grid">
+        <div>
+          <p class="label">Pilotphase · Zürich-Nord</p>
+          <h2 id="pilot-title">3 Pilotplätze für Zürcher Restaurants</h2>
+          <p class="pilot-lead">Ich baue meine ersten Fallstudien auf. Drei Restaurants oder Cafés erhalten den kompletten 90-Tage-Sprint zum Pilotpreis. Ich betreue dich jede Woche persönlich.</p>
+          <p class="deadline"><span class="label">Gültig</span> <span>bis <span class="ph">[Datum, z.&nbsp;B. 31. Januar 2027]</span></span></p>
+        </div>
+
+        <div class="price-card">
+          <p class="label">90-Tage-Sprint</p>
+          <div class="price-row" style="margin-top:14px">
+            <p class="price-now"><span class="sr-only">Pilotpreis: </span>CHF 990</p>
+            <p class="price-was"><span class="sr-only">statt regulär </span><del>CHF 2’490</del></p>
+          </div>
+          <p class="price-note">Pilotpreis für drei Betriebe.</p>
+
+          <div class="guarantee">
+            <span class="mark" aria-hidden="true">30</span>
+            <div>
+              <strong>Umsetzung bis Tag 30.</strong>
+              <p>Sonst erhältst du einen Monat Betreuung gratis.</p>
+            </div>
+          </div>
+
+          <a class="btn btn-accent" href="#maps-check" data-pilot="1">Pilotplatz sichern</a>
+          <p class="fine">Voraussetzungen und verbindliche Konditionen stehen in der schriftlichen Offerte.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ZIEL: 90-TAGE-SPRINT ================= -->
+    <section class="sprint" id="maps-sprint" aria-labelledby="sprint-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="label">Ablauf</p>
+          <h2 id="sprint-title">So läuft der 90-Tage-Sprint.</h2>
+          <p>Drei Phasen. Jede Woche ein kurzer Austausch. Jeden Monat eine Besprechung der Zahlen.</p>
+        </div>
+        <ol class="phases" style="list-style:none;padding:0;margin-top:40px">
+          <li class="phase"><p class="label">01 · Prüfen</p><h3>Ausgangslage klären</h3><p>Ich analysiere dein Google-Profil, die lokale Suche und deine Kontaktwege.</p></li>
+          <li class="phase"><p class="label">02 · Verbessern</p><h3>Profil auf Stand bringen</h3><p>Ich setze die Prioritäten um: Angaben, Fotos, Bewertungsablauf, Weg zur Reservation.</p></li>
+          <li class="phase"><p class="label">03 · Messen</p><h3>Wirkung vergleichen</h3><p>Ich vergleiche Profilaufrufe, Anrufe, Routen und Reservationsanfragen mit dem Start.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= ZIEL: MAPS-CHECK ================= -->
+    <section class="check" id="maps-check" aria-labelledby="check-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="label">Gratis Maps-Check</p>
+          <h2 id="check-title">Gratis Maps-Check anfordern.</h2>
+          <p>Ich prüfe dein Profil persönlich und melde mich innert 24 Stunden. Eine Umsetzung beauftragst du nur, wenn du willst.</p>
+        </div>
+
+        <form class="form" id="check-form" action="https://formspree.io/f/mqeoqqgo" method="POST" novalidate>
+          <input type="hidden" name="source" value="Aimpact Hero-Entwurf – Gratis Maps-Check">
+          <input type="hidden" name="_subject" value="Aimpact: Gratis Maps-Check angefragt">
+          <div class="form-row">
+            <div class="field"><label for="c-name">Name *</label><input id="c-name" name="name" autocomplete="name" required maxlength="120"></div>
+            <div class="field"><label for="c-betrieb">Restaurant oder Café *</label><input id="c-betrieb" name="unternehmen" autocomplete="organization" required maxlength="160"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="c-email">E-Mail</label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="c-hint"></div>
+            <div class="field"><label for="c-tel">Telefon</label><input id="c-tel" name="telefon" type="tel" autocomplete="tel" maxlength="40" aria-describedby="c-hint"></div>
+          </div>
+          <p class="hint" id="c-hint">Gib mindestens E-Mail oder Telefon an.</p>
+          <label class="consent"><input type="checkbox" id="c-pilot" name="interesse_pilotplatz" value="Ja"><span>Ich interessiere mich für einen Pilotplatz.</span></label>
+          <label class="consent"><input type="checkbox" name="datenschutz" value="akzeptiert" required><span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden. *</span></label>
+          <div><button class="btn btn-primary" type="submit">Gratis Maps-Check anfordern</button></div>
+          <p id="check-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>© Aimpact · Zürich</p>
+      <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // "Pilotplatz sichern" hakt das Pilot-Interesse im Formular vor.
+      const pilot = document.getElementById('c-pilot');
+      document.querySelectorAll('[data-pilot]').forEach(a => a.addEventListener('click', () => { if (pilot) pilot.checked = true; }));
+
+      // Mindestens ein Kontaktweg, sonst natives Absenden.
+      const form = document.getElementById('check-form');
+      const status = document.getElementById('check-status');
+      form.addEventListener('submit', (e) => {
+        const email = form.elements.email.value.trim();
+        const tel = form.elements.telefon.value.trim();
+        if (!form.checkValidity() || (!email && !tel)) {
+          e.preventDefault();
+          status.textContent = (!email && !tel)
+            ? 'Bitte gib E-Mail oder Telefon an.'
+            : 'Bitte fülle alle Pflichtfelder aus und bestätige den Datenschutz.';
+          const first = form.querySelector(':invalid') || form.elements.email;
+          first.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

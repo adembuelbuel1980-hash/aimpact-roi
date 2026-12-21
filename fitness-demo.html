@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de-CH">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mia · Fitness-Sprachdemo | Aimpact</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#252019,#090a0b 480px);color:#fff9ec;font:16px/1.45 system-ui,sans-serif;min-height:100svh;color-scheme:dark}
+main{width:min(94%,560px);margin:auto;padding:16px 6px 40px}header,a,nav,form,.row{display:flex;align-items:center;gap:8px}
+header{justify-content:space-between}a{color:inherit;text-decoration:none;font-weight:650;font-size:21px;letter-spacing:-.7px}
+button,input{font:inherit;border:1px solid #504738;background:#1a1917;color:inherit;border-radius:24px;padding:11px 14px;min-height:44px;cursor:pointer}
+button:active{transform:scale(.97)}button:hover{border-color:#efcc88}button:focus-visible,input:focus-visible{outline:2px solid #e6c081;outline-offset:2px}
+#sound,#reset,#stop{font-size:14px}section{text-align:center;padding:20px 0 12px}
+small{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#e4c387;font-weight:650}
+h1{font-size:32px;letter-spacing:-1.4px;margin:4px 0 12px;font-weight:600}
+#orb{height:96px;width:96px;margin:auto;border:1px solid #dbb372;border-radius:50%;box-shadow:0 0 0 7px #d8ac6410,0 0 42px #d9a75530,inset 0 0 24px #edbf7730;display:flex;align-items:center;justify-content:center;gap:4px}
+i{width:4px;height:var(--h);border-radius:5px;background:linear-gradient(#fff1c5,#ce9247)}
+.active i{animation:pulse .63s infinite alternate ease-in-out;animation-delay:var(--d)}
+@keyframes pulse{to{transform:scaleY(.28)}}@media(prefers-reduced-motion:reduce){.active i{animation:none}}
+#state{margin:12px 0 0;font-size:14px;color:#ecd39d}
+#log{max-height:clamp(148px,27svh,290px);overflow:auto;scrollbar-width:thin}
+article{padding:14px 17px;border-radius:19px 19px 19px 4px;background:#1c1c1c;border:1px solid #353330;margin:8px 0;max-width:96%;overflow-wrap:anywhere}
+article b{display:block;color:#e5c181;font-size:13px;margin-bottom:4px}.you{margin-left:auto;background:#352c1f;border-radius:19px 19px 4px;max-width:85%;width:fit-content}
+nav{flex-wrap:wrap;margin:12px 0}nav button{font-size:14px;padding:8px 12px;color:#f1d6a4}
+#mic{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:linear-gradient(105deg,#f6db9d,#d5ad65);color:#191612;font-weight:720;border:0;min-height:54px;border-radius:16px}
+#mic.live{background:#ffcec1}
+form{margin-top:10px}input{min-width:0;flex:1;cursor:text;background:#111;border-color:#393733}
+.row{justify-content:space-between;margin-top:8px}.row button{background:none;border:none;color:#e5ca99;padding:6px}
+footer{color:#bfbab2;font-size:13px;border-top:1px solid #333;padding-top:12px}footer p{margin:0 0 8px}
+</style>
+<main>
+<header><a href="/"><img src="assets/aimpact-logo.svg" alt="" width="40" height="40">Aimpact</a><button id="sound" aria-pressed="true">Ton an</button></header>
+<section><small>Studio Nord Zürich · Demo</small><h1>Sprich mit Mia</h1><div id="orb" aria-hidden="true"></div><p role="status" id="state">Bereit für deine Frage</p></section>
+<div id="log" role="log" aria-label="Gespräch"></div>
+<nav aria-label="Antwortvorschläge"></nav>
+<button id="mic"><svg width="21" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg><span>Tippen und sprechen</span></button>
+<form><input placeholder="Tippen oder diktieren …" aria-label="Nachricht" maxlength="260" autocomplete="off" required><button>Senden</button></form>
+<div class="row"><button id="reset">Neu starten</button><button id="stop">Vorlesen stoppen</button></div>
+<footer><p>Fiktives Studio mit Beispielpreisen und simulierten Terminen. Mia antwortet nach festen Gesprächsregeln. Keine echte Buchung.</p>
+<p>Pro Frage einmal tippen. Die Spracherkennung kann Audio an den Browseranbieter übertragen. Bitte keine persönlichen Daten nennen. Der Gesprächsverlauf bleibt bis zum Neuladen oder Neustart auf dieser Seite.</p>
+<details><summary>Kein Mikrofon auf dem iPhone?</summary><p>Öffne diese Seite in Safari. Prüfe, ob Siri aktiviert ist und erlaube Mikrofon und Spracherkennung. Alternativ tippe ins Textfeld und nutze die Diktierfunktion deiner Tastatur.</p></details></footer>
+</main>
+<script>
+document.addEventListener("visibilitychange",()=>{if(document.hidden){cancel();silence()}});
+const $=s=>document.querySelector(s),log=$('#log'),orb=$('#orb'),mic=$('#mic'),input=$('input'),state=$('#state'),nav=$('nav');
+[12,25,41,21,52,34,16,28,11].forEach((h,i)=>{let a=document.createElement('i');a.style.cssText='--h:'+h+'px;--d:-'+i*.16+'s';orb.append(a)});
+const synth=window.speechSynthesis,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let sound=!!synth,utter=null,rec=null,timer,phase,slot,booked;
+const basic=['Probetraining','Preise','Kurse','Öffnungszeiten'],times=['Morgen 18 Uhr','Morgen 19 Uhr'];
+function show(t){state.textContent=t;orb.classList.toggle('active',!!(rec||utter))}
+function bubble(t,user=false){let a=document.createElement('article'),b=document.createElement('b');b.textContent=user?'Du':'Mia · Empfang';a.className=user?'you':'';a.append(b,document.createTextNode(t));log.append(a);log.scrollTop=log.scrollHeight}
+function silence(){utter=null;synth?.cancel();if(!rec)show('Bereit für deine Frage')}
+function voice(t){
+ silence();if(!sound)return;
+ let u=utter=new SpeechSynthesisUtterance(t);
+ const voices=synth.getVoices(),v=voices.find(x=>/^de[-_]CH/i.test(x.lang))||voices.find(x=>/^de/i.test(x.lang));
+ if(v)u.voice=v;u.lang=v?.lang||'de-DE';u.rate=.99;
+ u.onend=u.onerror=e=>{if(utter===u){utter=null;show(e.type==='error'?'Ton nicht verfügbar · lies unten weiter':'Bereit für deine Frage')}};
+ show('Mia spricht …');synth.speak(u)
+}
+function soundLabel(){$('#sound').textContent=sound?'Ton an':'Ton aus';$('#sound').setAttribute('aria-pressed',sound)}
+$('#sound').onclick=()=>{sound=!sound;soundLabel();if(!sound)silence();else voice(log.lastElementChild.lastChild.textContent)};
+$('#sound').disabled=!synth;soundLabel();$('#stop').onclick=silence;
+function reply(t,choices,read=true){
+ bubble(t);nav.replaceChildren();
+ for(const x of choices|| (phase==='confirm'?['Ja, bestätigen','Andere Zeit','Abbrechen']:phase==='time'?[...times,'Abbrechen']:basic)){
+ let b=document.createElement('button');b.textContent=x;b.onclick=()=>send(x);nav.append(b)}
+ if(read)voice(t)
+}
+function reset(){cancel();silence();input.value='';log.replaceChildren();phase='';slot=booked='';reply('Grüezi, ich bin Mia vom Studio Nord in Zürich. Möchtest du ein Probetraining vereinbaren oder hast du eine Frage zum Studio?',basic,false)}
+$('#reset').onclick=reset;
+function send(raw){
+ const text=raw.trim().slice(0,260);if(!text)return;
+ cancel();bubble(text,true);
+ const q=text.toLowerCase().replace(/[?!.,]/g,'').replace(/ß/g,'ss');
+ const has=r=>r.test(q);
+ if(has(/abbrech|stopp|vergiss|^nein|^nei$/)){phase='';slot='';return reply('Alles klar. Was möchtest du sonst wissen?')}
+ if(has(/stornier|absagen|absage/)){phase='';slot='';booked='';return reply('Es ist kein Demo-Termin mehr vorgemerkt.')}
+ if(has(/kündig|pausier|stillleg|mensch|mitarbeiter|berater/))return reply('Das würde ich ans Studioteam weitergeben. In dieser Demo kann ich niemanden verbinden oder Verträge ändern.');
+ if(has(/öffn|oeffn|geöffnet|offen|wann.*zu|schliess|sonntag|samstag|wochenende/))return reply('Montag bis Freitag ist von 6 bis 22 Uhr geöffnet, am Wochenende von 8 bis 20 Uhr. Möchtest du ein Probetraining?',['Probetraining','Preise','Kurse']);
+ if(has(/kost|preis|abo|mitglied|beitrag|franken|gratis|teuer/))return reply('Das betreute Probetraining ist gratis. Das Monatsabo kostet im Beispiel 89 Franken. Für ein Jahr zahlst du 790 Franken.');
+ if(has(/kurs|yoga|pilates|cycling|spinning/))return reply('Im Beispielplan gibt es montags um 18 Uhr Yoga, mittwochs um 19 Uhr Cycling und samstags um 10 Uhr Pilates. Für Kurse nimmt das Team die Anmeldung entgegen.');
+ if(has(/mitbring|handtuch|anziehen/))return reply('Bring saubere Hallenschuhe, Sportkleidung, ein Handtuch und deine Trinkflasche mit.');
+ if(has(/wo (ist|seid|sind|find)|adresse|standort|anreise/))return reply('Das Studio Nord ist ein fiktives Beispiel in Zürich-Oerlikon. Es gibt keine echte Besuchsadresse.');
+ if(has(/wie lang|dauer/))return reply('Plane für das betreute Probetraining etwa 60 Minuten ein.');
+ if(has(/mein.*termin|wann habe ich/)&&booked)return reply('Dein Demo-Termin ist für morgen um '+booked+' Uhr vorgemerkt.',['Was mitbringen?','Termin absagen']);
+ if(phase==='confirm'&&has(/^(ja|jo|genau|gerne|gern|ok|passt|bestätigen|bestätige|richtig|klar|mach das)\b/)&&!has(/aber|nicht|lieber|\d|andere/)){
+ booked=slot;phase='';return reply('In der Demo ist dein betreutes Probetraining morgen um '+booked+' Uhr vorgemerkt. Es wurde kein echter Termin gebucht.',['Was mitbringen?','Termin absagen','Preise'])}
+ if(booked&&has(/probe|buchen|verschieb/))return reply('Du hast bereits einen Demo-Termin für morgen um '+booked+' Uhr. Für eine andere Zeit sage zuerst „Termin absagen“.',['Termin absagen','Was mitbringen?']);
+ if(!phase&&has(/^ja$|probe|schnupper|anfänger|einsteiger|termin|buchen|ausprobieren/))phase='time';
+ if(phase){
+ let hour=has(/\b(18|sechs|achtzehn|6|ersten|erste)\b/)?18:has(/\b(19|sieben|neunzehn|7|zweiten|zweite)\b/)?19:0;
+ if(has(/übermorgen|heute|montag|dienstag|mittwoch|donnerstag|freitag|vormittag|morgens|nicht|halb|viertel|:\d*[1-9]|\d+ uhr \d+|andere zeit/))hour=0;
+ if(hour){slot=hour;phase='confirm';return reply('Betreutes Probetraining morgen um '+slot+' Uhr. Soll ich diesen Demo-Termin bestätigen?')}
+ phase='time';return reply('Für ein kostenloses Probetraining mit Trainer stehen in der Demo morgen 18 oder 19 Uhr zur Wahl. Welche Zeit passt dir?')}
+ if(has(/dank|merci|tschüss/))return reply('Sehr gerne. Bis bald und viel Spass beim Training!');
+ if(has(/hallo|hoi|salü|grüe|grüß|guten tag|hey/))return reply('Hoi! Was möchtest du über unser Studio wissen?');
+ reply('Das habe ich nicht sicher verstanden. Frag mich zum Beispiel, was ein Abo kostet oder wann das Studio geöffnet ist.')
+}
+$('form').onsubmit=e=>{e.preventDefault();send(input.value);input.value=''};
+function cancel(){let old=rec;rec=null;clearTimeout(timer);if(old)try{old.abort()}catch{}mic.classList.remove('live');$('#mic span').textContent=SR?'Tippen und sprechen':'Über die Tastatur diktieren';show('Bereit für deine Frage')}
+function fail(){cancel();show('Bitte ins Textfeld tippen und per Tastatur diktieren.');input.focus()}
+mic.onclick=()=>{
+ if(rec){cancel();return}
+ silence();if(!SR)return fail();if(sound){const warm=new SpeechSynthesisUtterance(' ');warm.volume=0;synth.speak(warm)}
+ try{
+ const r=rec=new SR();r.lang='de-CH';r.interimResults=false;r.continuous=false;
+ r.onstart=()=>{if(rec===r)show('Ich höre zu …')};
+ r.onresult=e=>{if(rec!==r)return;const t=e.results[0][0].transcript;cancel();if(t.trim())send(t);else fail()};
+ r.onerror=()=>{if(rec===r)fail()};
+ r.onend=()=>{if(rec===r){cancel();show('Nichts erkannt. Bitte nochmals tippen.')}};
+ mic.classList.add('live');$('#mic span').textContent='Aufnahme abbrechen';show('Mikrofon startet …');r.start();timer=setTimeout(()=>{if(rec===r)fail()},20000)
+ }catch{fail()}
+};
+reset()
+</script>
+</html>

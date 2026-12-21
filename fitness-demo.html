@@ -27,17 +27,19 @@ nav{flex-wrap:wrap;margin:12px 0}nav button{font-size:14px;padding:8px 12px;colo
 form{margin-top:10px}input{min-width:0;flex:1;cursor:text;background:#111;border-color:#393733}
 .row{justify-content:space-between;margin-top:8px}.row button{background:none;border:none;color:#e5ca99;padding:6px}
 footer{color:#bfbab2;font-size:13px;border-top:1px solid #333;padding-top:12px}footer p{margin:0 0 8px}
+#listen{background:#f0cf8e;color:#17130b;font-weight:700;border:none;padding:11px 24px;margin:15px auto 0}
+#state{margin-top:7px}#orb{height:76px;width:76px}
 </style>
 <main>
 <header><a href="/"><img src="assets/aimpact-logo.svg" alt="" width="40" height="40">Aimpact</a><button id="sound" aria-pressed="true">Ton an</button></header>
-<section><small>Studio Nord Zürich · Demo</small><h1>Sprich mit Mia</h1><div id="orb" aria-hidden="true"></div><p role="status" id="state">Bereit für deine Frage</p></section>
+<section><small>Studio Nord Zürich · Demo</small><h1>Sprich mit Mia</h1><div id="orb" aria-hidden="true"></div><button id="listen">▶ Mia anhören</button><p role="status" id="state">Bereit für deine Frage</p></section>
 <div id="log" role="log" aria-label="Gespräch"></div>
 <nav aria-label="Antwortvorschläge"></nav>
 <button id="mic"><svg width="21" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg><span>Tippen und sprechen</span></button>
 <form><input placeholder="Tippen oder diktieren …" aria-label="Nachricht" maxlength="260" autocomplete="off" required><button>Senden</button></form>
 <div class="row"><button id="reset">Neu starten</button><button id="stop">Vorlesen stoppen</button></div>
 <footer><p>Fiktives Studio mit Beispielpreisen und simulierten Terminen. Mia antwortet nach festen Gesprächsregeln. Keine echte Buchung.</p>
-<p>Pro Frage einmal tippen. Die Spracherkennung kann Audio an den Browseranbieter übertragen. Bitte keine persönlichen Daten nennen. Der Gesprächsverlauf bleibt bis zum Neuladen oder Neustart auf dieser Seite.</p>
+<p>Kein Ton? In Safari öffnen, «Mia anhören» antippen und während der Wiedergabe die Lautstärke erhöhen. Pro Frage einmal tippen. Die Spracherkennung kann Audio an den Browseranbieter übertragen. Bitte keine persönlichen Daten nennen. Der Gesprächsverlauf bleibt bis zum Neuladen oder Neustart auf dieser Seite.</p>
 <details><summary>Kein Mikrofon auf dem iPhone?</summary><p>Öffne diese Seite in Safari. Prüfe, ob Siri aktiviert ist und erlaube Mikrofon und Spracherkennung. Alternativ tippe ins Textfeld und nutze die Diktierfunktion deiner Tastatur.</p></details></footer>
 </main>
 <script>
@@ -45,27 +47,33 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden){cancel();s
 const $=s=>document.querySelector(s),log=$('#log'),orb=$('#orb'),mic=$('#mic'),input=$('input'),state=$('#state'),nav=$('nav');
 [12,25,41,21,52,34,16,28,11].forEach((h,i)=>{let a=document.createElement('i');a.style.cssText='--h:'+h+'px;--d:-'+i*.16+'s';orb.append(a)});
 const synth=window.speechSynthesis,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let watchdog;
 let sound=!!synth,utter=null,rec=null,timer,phase,slot,booked;
 const basic=['Probetraining','Preise','Kurse','Öffnungszeiten'],times=['Morgen 18 Uhr','Morgen 19 Uhr'];
 function show(t){state.textContent=t;orb.classList.toggle('active',!!(rec||utter))}
 function bubble(t,user=false){let a=document.createElement('article'),b=document.createElement('b');b.textContent=user?'Du':'Mia · Empfang';a.className=user?'you':'';a.append(b,document.createTextNode(t));log.append(a);log.scrollTop=log.scrollHeight}
-function silence(){utter=null;synth?.cancel();if(!rec)show('Bereit für deine Frage')}
+function silence(){clearTimeout(watchdog);if(utter||synth?.speaking||synth?.pending){utter=null;synth?.cancel()}if(!rec)show('Bereit für deine Frage')}
 function voice(t){
  silence();if(!sound)return;
  let u=utter=new SpeechSynthesisUtterance(t);
  const voices=synth.getVoices(),v=voices.find(x=>/^de[-_]CH/i.test(x.lang))||voices.find(x=>/^de/i.test(x.lang));
- if(v)u.voice=v;u.lang=v?.lang||'de-DE';u.rate=.99;
- u.onend=u.onerror=e=>{if(utter===u){utter=null;show(e.type==='error'?'Ton nicht verfügbar · lies unten weiter':'Bereit für deine Frage')}};
- show('Mia spricht …');synth.speak(u)
+ if(v)u.voice=v;u.lang=v?.lang||'de-DE';u.rate=.99;u.volume=1;
+ u.onstart=()=>{if(utter===u){clearTimeout(watchdog);show('Mia spricht …')}};
+ u.onend=u.onerror=e=>{if(utter===u){clearTimeout(watchdog);utter=null;show(e.type==='error'?'Kein Ton? In Safari öffnen und «Mia anhören» antippen.':'Bereit für deine Frage')}};
+ show('Stimme startet …');
+ watchdog=setTimeout(()=>{if(utter===u){silence();show('Sprachausgabe startet nicht. Bitte in Safari erneut versuchen.')}},5000);
+ try{if(synth.paused)synth.resume();synth.speak(u)}catch{silence();show('Sprachausgabe nicht verfügbar. Bitte in Safari öffnen.')}
 }
-function soundLabel(){$('#sound').textContent=sound?'Ton an':'Ton aus';$('#sound').setAttribute('aria-pressed',sound)}
-$('#sound').onclick=()=>{sound=!sound;soundLabel();if(!sound)silence();else voice(log.lastElementChild.lastChild.textContent)};
+function soundLabel(){$('#sound').textContent=sound?'Stummschalten':'Ton einschalten';$('#sound').setAttribute('aria-pressed',sound)}
+function replay(){cancel();if(!synth){show('Öffne den Link in Safari für die Sprachausgabe.');return}sound=true;soundLabel();voice(log.lastElementChild.lastChild.textContent)}
+$('#listen').onclick=replay;
+$('#sound').onclick=()=>{if(!sound)return replay();sound=false;soundLabel();silence();show('Ton aus · Mia anhören zum Einschalten')};
 $('#sound').disabled=!synth;soundLabel();$('#stop').onclick=silence;
 function reply(t,choices,read=true){
  bubble(t);nav.replaceChildren();
  for(const x of choices|| (phase==='confirm'?['Ja, bestätigen','Andere Zeit','Abbrechen']:phase==='time'?[...times,'Abbrechen']:basic)){
  let b=document.createElement('button');b.textContent=x;b.onclick=()=>send(x);nav.append(b)}
- if(read)voice(t)
+ $('#listen').textContent=read?'▶ Antwort anhören':'▶ Mia anhören';if(read)voice(t);else show('Zum Tontest auf «Mia anhören» tippen')
 }
 function reset(){cancel();silence();input.value='';log.replaceChildren();phase='';slot=booked='';reply('Grüezi, ich bin Mia vom Studio Nord in Zürich. Möchtest du ein Probetraining vereinbaren oder hast du eine Frage zum Studio?',basic,false)}
 $('#reset').onclick=reset;
@@ -102,7 +110,7 @@ function cancel(){let old=rec;rec=null;clearTimeout(timer);if(old)try{old.abort(
 function fail(){cancel();show('Bitte ins Textfeld tippen und per Tastatur diktieren.');input.focus()}
 mic.onclick=()=>{
  if(rec){cancel();return}
- silence();if(!SR)return fail();if(sound){const warm=new SpeechSynthesisUtterance(' ');warm.volume=0;synth.speak(warm)}
+ silence();if(!SR)return fail();
  try{
  const r=rec=new SR();r.lang='de-CH';r.interimResults=false;r.continuous=false;
  r.onstart=()=>{if(rec===r)show('Ich höre zu …')};

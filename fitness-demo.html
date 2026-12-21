@@ -29,10 +29,15 @@ form{margin-top:10px}input{min-width:0;flex:1;cursor:text;background:#111;border
 footer{color:#bfbab2;font-size:13px;border-top:1px solid #333;padding-top:12px}footer p{margin:0 0 8px}
 #listen{background:#f0cf8e;color:#17130b;font-weight:700;border:none;padding:11px 24px;margin:15px auto 0}
 #state{margin-top:7px}#orb{height:76px;width:76px}
+#modes{display:flex;justify-content:center;margin:0 auto 16px;gap:4px}
+#modes button{font-size:14px;padding:8px 10px;flex:1;max-width:195px}
+#modes button[aria-pressed=true]{border-color:#dfbd7c;color:#f6db9d;background:#342b1a}
+#voices{max-width:100%;display:block;margin:8px auto 0;font:16px system-ui;background:#181815;border:1px solid #534836;border-radius:10px;padding:7px}
+#hint{font-size:12px;color:#cbc5bb;margin:6px auto 0}#orb{height:64px;width:64px}
 </style>
 <main>
 <header><a href="/"><img src="assets/aimpact-logo.svg" alt="" width="40" height="40">Aimpact</a><button id="sound" aria-pressed="true">Ton an</button></header>
-<section><small>Studio Nord Zürich · Demo</small><h1>Sprich mit Mia</h1><div id="orb" aria-hidden="true"></div><button id="listen">▶ Mia anhören</button><p role="status" id="state">Bereit für deine Frage</p></section>
+<section><small>Studio Nord Zürich · Demo</small><h1>Sprich mit Mia</h1><div id="modes" role="group" aria-label="Sprache"><button aria-pressed="true">Hochdeutsch (CH)</button><button aria-pressed="false">Züridütsch</button></div><div id="orb" aria-hidden="true"></div><button id="listen">▶ Mia anhören</button><p role="status" id="state">Bereit für deine Frage</p><select id="voices" aria-label="Gerätestimme"></select><p id="hint"></p></section>
 <div id="log" role="log" aria-label="Gespräch"></div>
 <nav aria-label="Antwortvorschläge"></nav>
 <button id="mic"><svg width="21" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg><span>Tippen und sprechen</span></button>
@@ -53,11 +58,35 @@ const basic=['Probetraining','Preise','Kurse','Öffnungszeiten'],times=['Morgen 
 function show(t){state.textContent=t;orb.classList.toggle('active',!!(rec||utter))}
 function bubble(t,user=false){let a=document.createElement('article'),b=document.createElement('b');b.textContent=user?'Du':'Mia · Empfang';a.className=user?'you':'';a.append(b,document.createTextNode(t));log.append(a);log.scrollTop=log.scrollHeight}
 function silence(){clearTimeout(watchdog);if(utter||synth?.speaking||synth?.pending){utter=null;synth?.cancel()}if(!rec)show('Bereit für deine Frage')}
+let mode=0,lastPair;
+const pair=(de,ch)=>[de,ch],picker=$('#voices'),modes=[...document.querySelectorAll('#modes button')];
+const swiss=v=>/^de[-_]CH/i.test(v.lang),dial=v=>/^gsw/i.test(v.lang);
+let list=[],manual=false;
+function refresh(keep=true){
+ const old=keep&&manual?picker.value:'';
+ list=(synth?.getVoices()||[]).filter(v=>/^de([_-]|$)/i.test(v.lang)||(mode&&dial(v)));
+ const score=v=>(dial(v)?100:swiss(v)?60:0)+(/premium/i.test(v.name)?12:/enhanced|erweitert/i.test(v.name)?8:0)+(/anna|petra|helena|marie|sandra|katja|amelie|vicki/i.test(v.name)?3:0);
+ list.sort((a,b)=>score(b)-score(a));
+ picker.replaceChildren(...list.map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)));
+ if(old&&list.some(v=>v.voiceURI===old))picker.value=old;
+ picker.hidden=!list.length;picker.style.display=list.length?'block':'none';hint()
+}
+function hint(){
+ const v=list[picker.selectedIndex];
+ $('#hint').textContent=!v?'Standardstimme des Geräts. Schweizer Aussprache nicht garantiert.':mode&&!dial(v)?'Dialekttext mit Gerätestimme. Die Aussprache kann abweichen.':!mode&&!swiss(v)?'Keine Schweizer Stimme ausgewählt.':'Gerätestimme · Zum Vergleichen eine andere Stimme wählen.'
+}
+function switchMode(n){
+ mode=n;manual=false;refresh(false);modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+ log.lastElementChild.lastChild.textContent=lastPair[mode];log.scrollTop=log.scrollHeight;replay()
+}
+modes.forEach((b,i)=>b.onclick=()=>switchMode(i));
+picker.onchange=()=>{manual=true;hint();replay()};
+synth?.addEventListener('voiceschanged',()=>refresh());refresh();
 function voice(t){
  silence();if(!sound)return;
  let u=utter=new SpeechSynthesisUtterance(t);
- const voices=synth.getVoices(),v=voices.find(x=>/^de[-_]CH/i.test(x.lang))||voices.find(x=>/^de/i.test(x.lang));
- if(v)u.voice=v;u.lang=v?.lang||'de-DE';u.rate=.99;u.volume=1;
+ const v=list[picker.selectedIndex];
+ if(v)u.voice=v;u.lang=v?.lang||'de-CH';u.rate=mode ? .91 : .96;u.volume=1;
  u.onstart=()=>{if(utter===u){clearTimeout(watchdog);show('Mia spricht …')}};
  u.onend=u.onerror=e=>{if(utter===u){clearTimeout(watchdog);utter=null;show(e.type==='error'?'Kein Ton? In Safari öffnen und «Mia anhören» antippen.':'Bereit für deine Frage')}};
  show('Stimme startet …');
@@ -69,41 +98,45 @@ function replay(){cancel();if(!synth){show('Öffne den Link in Safari für die S
 $('#listen').onclick=replay;
 $('#sound').onclick=()=>{if(!sound)return replay();sound=false;soundLabel();silence();show('Ton aus · Mia anhören zum Einschalten')};
 $('#sound').disabled=!synth;soundLabel();$('#stop').onclick=silence;
-function reply(t,choices,read=true){
+function reply(words,choices,read=true){lastPair=words;const t=words[mode];
  bubble(t);nav.replaceChildren();
  for(const x of choices|| (phase==='confirm'?['Ja, bestätigen','Andere Zeit','Abbrechen']:phase==='time'?[...times,'Abbrechen']:basic)){
  let b=document.createElement('button');b.textContent=x;b.onclick=()=>send(x);nav.append(b)}
  $('#listen').textContent=read?'▶ Antwort anhören':'▶ Mia anhören';if(read)voice(t);else show('Zum Tontest auf «Mia anhören» tippen')
 }
-function reset(){cancel();silence();input.value='';log.replaceChildren();phase='';slot=booked='';reply('Grüezi, ich bin Mia vom Studio Nord in Zürich. Möchtest du ein Probetraining vereinbaren oder hast du eine Frage zum Studio?',basic,false)}
+function reset(){cancel();silence();input.value='';log.replaceChildren();phase='';slot=booked='';reply(pair('Grüezi, ich bin Mia vom Studio Nord in Zürich. Möchtest du ein Probetraining vereinbaren oder hast du eine Frage zum Studio?',"Grüezi, da isch d Mia vom Studio Nord z Züri. Möchtsch es Probetraining abmache? Oder häsch e Frag zum Studio?"),basic,false)}
 $('#reset').onclick=reset;
 function send(raw){
  const text=raw.trim().slice(0,260);if(!text)return;
- cancel();bubble(text,true);
- const q=text.toLowerCase().replace(/[?!.,]/g,'').replace(/ß/g,'ss');
+ cancel();
+ let q=text.toLowerCase().replace(/[?!.,]/g,'').replace(/ß/g,'ss');
+ if(/schwiizertütsch|schwiizerdütsch|schweizerdeutsch|züridütsch|züritüütsch/.test(q))return switchMode(1);
+ if(/hochdeutsch|hochdütsch/.test(q))return switchMode(0);
+ bubble(text,true);
+ q=q.replace(/sächsi|sechsi|sächs/g,'18').replace(/sibni|siebni|sibe\b/g,'19').replace(/nöd|nid/g,'nicht').replace(/chasch|chönntsch/g,'kannst');
  const has=r=>r.test(q);
- if(has(/abbrech|stopp|vergiss|^nein|^nei$/)){phase='';slot='';return reply('Alles klar. Was möchtest du sonst wissen?')}
- if(has(/stornier|absagen|absage/)){phase='';slot='';booked='';return reply('Es ist kein Demo-Termin mehr vorgemerkt.')}
- if(has(/kündig|pausier|stillleg|mensch|mitarbeiter|berater/))return reply('Das würde ich ans Studioteam weitergeben. In dieser Demo kann ich niemanden verbinden oder Verträge ändern.');
- if(has(/öffn|oeffn|geöffnet|offen|wann.*zu|schliess|sonntag|samstag|wochenende/))return reply('Montag bis Freitag ist von 6 bis 22 Uhr geöffnet, am Wochenende von 8 bis 20 Uhr. Möchtest du ein Probetraining?',['Probetraining','Preise','Kurse']);
- if(has(/kost|preis|abo|mitglied|beitrag|franken|gratis|teuer/))return reply('Das betreute Probetraining ist gratis. Das Monatsabo kostet im Beispiel 89 Franken. Für ein Jahr zahlst du 790 Franken.');
- if(has(/kurs|yoga|pilates|cycling|spinning/))return reply('Im Beispielplan gibt es montags um 18 Uhr Yoga, mittwochs um 19 Uhr Cycling und samstags um 10 Uhr Pilates. Für Kurse nimmt das Team die Anmeldung entgegen.');
- if(has(/mitbring|handtuch|anziehen/))return reply('Bring saubere Hallenschuhe, Sportkleidung, ein Handtuch und deine Trinkflasche mit.');
- if(has(/wo (ist|seid|sind|find)|adresse|standort|anreise/))return reply('Das Studio Nord ist ein fiktives Beispiel in Zürich-Oerlikon. Es gibt keine echte Besuchsadresse.');
- if(has(/wie lang|dauer/))return reply('Plane für das betreute Probetraining etwa 60 Minuten ein.');
- if(has(/mein.*termin|wann habe ich/)&&booked)return reply('Dein Demo-Termin ist für morgen um '+booked+' Uhr vorgemerkt.',['Was mitbringen?','Termin absagen']);
- if(phase==='confirm'&&has(/^(ja|jo|genau|gerne|gern|ok|passt|bestätigen|bestätige|richtig|klar|mach das)\b/)&&!has(/aber|nicht|lieber|\d|andere/)){
- booked=slot;phase='';return reply('In der Demo ist dein betreutes Probetraining morgen um '+booked+' Uhr vorgemerkt. Es wurde kein echter Termin gebucht.',['Was mitbringen?','Termin absagen','Preise'])}
- if(booked&&has(/probe|buchen|verschieb/))return reply('Du hast bereits einen Demo-Termin für morgen um '+booked+' Uhr. Für eine andere Zeit sage zuerst „Termin absagen“.',['Termin absagen','Was mitbringen?']);
- if(!phase&&has(/^ja$|probe|schnupper|anfänger|einsteiger|termin|buchen|ausprobieren/))phase='time';
+ if(has(/abbrech|stopp|vergiss|^nein|^nei$/)){phase='';slot='';return reply(pair('Alles klar. Was möchtest du sonst wissen?',"Alles klar. Was möchtsch suscht no wüsse?"))}
+ if(has(/stornier|absäge|absagen|absage/)){phase='';slot='';booked='';return reply(pair('Es ist kein Demo-Termin mehr vorgemerkt.',"Jetzt isch kei Demo-Termin meh vorgmerkt."))}
+ if(has(/kündig|pausier|stillleg|mensch|mitarbeiter|berater/))return reply(pair('Das würde ich ans Studioteam weitergeben. In dieser Demo kann ich niemanden verbinden oder Verträge ändern.',"Das würd ich em Team wiitergäh. I de Demo chan ich dich nöd verbinde und au kei Verträg ändere."));
+ if(has(/\boffe\b|ufgmacht|wänn.*zue|öffn|oeffn|geöffnet|offen|wann.*zu|schliess|sonntag|samstag|wochenende/))return reply(pair('Montag bis Freitag ist von 6 bis 22 Uhr geöffnet, am Wochenende von 8 bis 20 Uhr. Möchtest du ein Probetraining?',"Vo Mäntig bis Friitig hämmer am Morge vom sächsi bis am Abig um zähni offe. Am Wuchenänd vom achti bis am Abig um achti. Möchtsch es Probetraining?"),['Probetraining','Preise','Kurse']);
+ if(has(/choscht|priis|kost|preis|abo|mitglied|beitrag|franken|gratis|teuer/))return reply(pair('Das betreute Probetraining ist gratis. Das Monatsabo kostet im Beispiel 89 Franken. Für ein Jahr zahlst du 790 Franken.',"S Probetraining mit em Trainer isch gratis. S Monatsabo choschtet i dem Biispiel nüünedachtzg Franke. Für es Jahr zahlsch sibehundertnünzg Franke."));
+ if(has(/kurs|yoga|pilates|cycling|spinning/))return reply(pair('Im Beispielplan gibt es montags um 18 Uhr Yoga, mittwochs um 19 Uhr Cycling und samstags um 10 Uhr Pilates. Für Kurse nimmt das Team die Anmeldung entgegen.',"Am Mäntig am Abig um sächsi hämmer Yoga, am Mittwuch am Abig um sibni Cycling und am Samschtig am Morge um zähni Pilates. Für d Aamäldig meldsch dich bim Team."));
+ if(has(/mitnäh|mitneh|aalegge|mitbring|handtuch|anziehen/))return reply(pair('Bring saubere Hallenschuhe, Sportkleidung, ein Handtuch und deine Trinkflasche mit.',"Nimm sauberi Halleschueh, Sportchleider, es Händtuech und dini Trinkfläsche mit."));
+ if(has(/wo (isch|sind|ist|seid|sind|find)|adresse|standort|anreise/))return reply(pair('Das Studio Nord ist ein fiktives Beispiel in Zürich-Oerlikon. Es gibt keine echte Besuchsadresse.',"S Studio Nord z Örlike isch erfunde. Es git kei richtigi Bsuechsadresse."));
+ if(has(/wie lang|wie lang gaht|dauer/))return reply(pair('Plane für das betreute Probetraining etwa 60 Minuten ein.',"Rechnisch am beschte mit öppe ere Stund fürs Probetraining."));
+ if(has(/mein.*termin|wann habe ich/)&&booked)return reply(pair('Dein Demo-Termin ist für morgen um '+booked+' Uhr vorgemerkt.',"Din Demo-Termin isch morn am Abig um # vorgmerkt.".replace('#',booked===18?'sächsi':'sibni')),['Was mitbringen?','Termin absagen']);
+ if(phase==='confirm'&&has(/^(ja|jo|gärn|passt|genau|gerne|gern|ok|passt|bestätigen|bestätige|richtig|klar|mach das)\b/)&&!has(/aber|nicht|lieber|\d|andere/)){
+ booked=slot;phase='';return reply(pair('In der Demo ist dein betreutes Probetraining morgen um '+booked+' Uhr vorgemerkt. Es wurde kein echter Termin gebucht.',"Tipptopp, ich han dis Probetraining für morn am Abig um # vorgmerkt. Das isch nume e Demo. Es isch nüt würklich buecht.".replace('#',booked===18?'sächsi':'sibni')),['Was mitbringen?','Termin absagen','Preise'])}
+ if(booked&&has(/probe|buchen|verschieb/))return reply(pair('Du hast bereits einen Demo-Termin für morgen um '+booked+' Uhr. Für eine andere Zeit sage zuerst „Termin absagen“.',"Du häsch scho en Demo-Termin für morn am Abig um #. Wenn du wotsch wechsle, säg zerscht «Termin absäge».".replace('#',booked===18?'sächsi':'sibni')),['Termin absagen','Was mitbringen?']);
+ if(!phase&&has(/^ja$|probetraining|probiertraining|probe|schnupper|anfänger|einsteiger|termin|buchen|ausprobieren/))phase='time';
  if(phase){
- let hour=has(/\b(18|sechs|achtzehn|6|ersten|erste)\b/)?18:has(/\b(19|sieben|neunzehn|7|zweiten|zweite)\b/)?19:0;
+ let hour=has(/\b(18|achtzäh|sechs|achtzehn|6|ersten|erste)\b/)?18:has(/\b(19|nünzäh|sieben|neunzehn|7|zweiten|zweite)\b/)?19:0;
  if(has(/übermorgen|heute|montag|dienstag|mittwoch|donnerstag|freitag|vormittag|morgens|nicht|halb|viertel|:\d*[1-9]|\d+ uhr \d+|andere zeit/))hour=0;
- if(hour){slot=hour;phase='confirm';return reply('Betreutes Probetraining morgen um '+slot+' Uhr. Soll ich diesen Demo-Termin bestätigen?')}
- phase='time';return reply('Für ein kostenloses Probetraining mit Trainer stehen in der Demo morgen 18 oder 19 Uhr zur Wahl. Welche Zeit passt dir?')}
- if(has(/dank|merci|tschüss/))return reply('Sehr gerne. Bis bald und viel Spass beim Training!');
- if(has(/hallo|hoi|salü|grüe|grüß|guten tag|hey/))return reply('Hoi! Was möchtest du über unser Studio wissen?');
- reply('Das habe ich nicht sicher verstanden. Frag mich zum Beispiel, was ein Abo kostet oder wann das Studio geöffnet ist.')
+ if(hour){slot=hour;phase='confirm';return reply(pair('Betreutes Probetraining morgen um '+slot+' Uhr. Soll ich diesen Demo-Termin bestätigen?',"Morn am Abig um # fürs Probetraining. Söll ich de Demo-Termin so bestätige?".replace('#',slot===18?'sächsi':'sibni')))}
+ phase='time';return reply(pair('Für ein kostenloses Probetraining mit Trainer stehen in der Demo morgen 18 oder 19 Uhr zur Wahl. Welche Zeit passt dir?',"Morn am Abig hätt ich no zwei Zite frei fürs gratis Probetraining mit em Trainer. Passt dir sächsi oder sibni besser?"))}
+ if(has(/dank|merci|tschüss/))return reply(pair('Sehr gerne. Bis bald und viel Spass beim Training!',"Sehr gärn. Bis bald und vill Spass bim Training!"));
+ if(has(/hallo|hoi|salü|grüe|grüß|guten tag|hey/))return reply(pair('Hoi! Was möchtest du über unser Studio wissen?',"Hoi! Was möchtsch über üses Studio wüsse?"));
+ reply(pair('Das habe ich nicht sicher verstanden. Frag mich zum Beispiel, was ein Abo kostet oder wann das Studio geöffnet ist.',"Das han ich nöd ganz verstande. Frag mich zum Biispiel, was es Abo choschtet oder wänn mir offe händ."))
 }
 $('form').onsubmit=e=>{e.preventDefault();send(input.value);input.value=''};
 function cancel(){let old=rec;rec=null;clearTimeout(timer);if(old)try{old.abort()}catch{}mic.classList.remove('live');$('#mic span').textContent=SR?'Tippen und sprechen':'Über die Tastatur diktieren';show('Bereit für deine Frage')}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gratis Gastro-Check für Restaurants in Zürich | Aimpact</title>
+<meta name="description" content="Adem prüft dein Google-Profil, drei lokale Suchbegriffe und den Weg zur Reservation. Hol dir drei konkrete Tipps für dein Restaurant in Zürich.">
+<link rel="canonical" href="https://aimpact.ch/gastro-check">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#d6b56e;--line:#36332d}
+body{margin:0;background:#0c0c0c;color:#faf7ef;font:17px/1.55 system-ui,sans-serif}
+header,section,footer{width:min(1120px,90%);margin:auto}
+header,footer,.person,.brand{display:flex;align-items:center;gap:14px}
+header,footer{justify-content:space-between;padding:20px 0;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line)}
+a{color:inherit;text-underline-offset:4px}
+.brand{text-decoration:none;font-size:24px;font-weight:700;letter-spacing:-1px;gap:9px}
+.brand img{width:48px}
+small,.tag{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:2px;color:var(--gold)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:570;letter-spacing:-.055em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(42px,5.45vw,76px);margin:20px 0 26px}
+em{font:italic 1.06em Georgia,serif;color:#e8c784;letter-spacing:-.045em}
+h2{font-size:clamp(34px,4vw,54px);margin:14px 0 22px}
+p,footer{color:#c6c3bd}
+.hero,#check{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:6%;padding:72px 0}
+.hero p{max-width:490px;font-size:19px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:20px;background:linear-gradient(110deg,#f2d799,#d6b56e);color:#16130f;font:700 16px system-ui;padding:18px 24px;border:none;border-radius:9px;text-decoration:none;cursor:pointer;margin:30px 0 10px}
+.btn:hover{filter:brightness(1.1)}
+.btn:after{content:'→';font-size:21px}
+.note{font-size:14px;color:#bdb8ac}
+.map{width:100%;display:block}
+.band{border-block:1px solid var(--line);background:#141413}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding:44px 0}
+h3{font-size:21px;margin:8px 0}
+.steps p{font-size:16px}
+.person{margin-top:24px}
+.person img{border-radius:50%;object-fit:cover;object-position:50% 30%;border:1px solid var(--gold)}
+form{padding:30px;background:#181816;border:1px solid #484236;border-radius:18px}
+label{display:block;font-size:15px}
+input:not([type=checkbox]){display:block;width:100%;margin:6px 0 16px;padding:13px;border:1px solid #57544e;border-radius:7px;background:#0e0e0e;color:white;font:16px system-ui}
+:focus-visible{outline:3px solid #edd091;outline-offset:3px}
+.consent{display:flex;gap:10px;font-size:14px;color:#dbd8cf}
+input[type=checkbox]{width:19px;height:19px;flex:none;accent-color:var(--gold);margin:2px 0}
+form .btn{width:100%;margin:21px 0 0}
+details{border-top:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:12px;max-width:760px}
+footer{border-top:1px solid var(--line);font-size:14px;padding:30px 0}
+footer a{margin-right:12px}
+@media(max-width:760px){
+header{padding:14px 0}.brand{font-size:20px}.brand img{width:40px}small,.tag{letter-spacing:1.3px;font-size:11px}
+.hero,#check,.steps{grid-template-columns:100%;gap:26px;padding:36px 0}
+.hero p{font-size:17px}.map{max-width:370px;margin:auto}.hero .btn{width:100%}.hero .note{text-align:center}
+form{padding:19px}.btn{padding:16px 9px;gap:9px;font-size:15px}
+}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://aimpact.ch/"><img src="assets/aimpact-logo.svg" alt="">Aimpact</a><small>Gastro 360°</small></header>
+<main>
+<section class="hero">
+<div><div class="tag">Restaurants &amp; Cafés · Zürich</div>
+<h1>Finden Gäste dein Restaurant <em>auf Google Maps?</em></h1>
+<p>Ich prüfe, wie Gäste dich finden und wie einfach sie bei dir reservieren können. Du erhältst drei konkrete Tipps für deinen Betrieb.</p>
+<a class="btn" href="#check">Gratis Gastro-Check anfragen</a>
+<div class="note">CHF 0.– &nbsp; · &nbsp; Persönlich von Adem &nbsp; · &nbsp; Ohne Abo</div></div>
+<svg class="map" viewBox="0 0 460 440" role="img" aria-label="Illustration einer lokalen Suche nach einem Restaurant in Zürich-Nord">
+<defs>
+<pattern id="streets" width="154" height="126" patternUnits="userSpaceOnUse" patternTransform="rotate(-26)">
+<rect width="154" height="126" fill="#191917"/>
+<path d="M0 2H154 M3 0V126 M76 0V76H154 M3 40H76 M110 76V126" stroke="#34332e" stroke-width="5" fill="none"/>
+<path d="M16 13H66V30H16Z M88 14H140V57H88Z M18 55H60V111H18Z" fill="#21211e"/>
+</pattern>
+<radialGradient id="halo"><stop stop-color="#e5b55c" stop-opacity=".35"/><stop offset="1" stop-color="#e5b55c" stop-opacity="0"/></radialGradient>
+<linearGradient id="pin" x2=".9" y2="1"><stop stop-color="#fff1bc"/><stop offset="1" stop-color="#ba8636"/></linearGradient>
+<clipPath id="frame"><rect x="2" y="2" width="456" height="436" rx="28"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="460" height="440" fill="url(#streets)"/>
+<path d="M-5 90Q170 290 480 133M20 450L151 240L90 -10M404 -10L334 198L456 375" fill="none" stroke="#444139" stroke-width="10"/>
+<circle cx="239" cy="232" r="192" fill="url(#halo)"/>
+<g fill="none" stroke="#d6b56e" opacity=".45"><circle cx="239" cy="232" r="70"/><circle cx="239" cy="232" r="128" stroke-dasharray="4 6"/></g>
+<path d="M45 309L109 279L149 302L184 245L239 232" fill="none" stroke="#ecc779" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="45" cy="309" r="8" fill="#eec982" stroke="white" stroke-width="3"/>
+<ellipse cx="239" cy="232" rx="22" ry="6" fill="#ecc779" opacity=".4"/>
+<path d="M239 231C226 213 187 175 187 145a52 52 0 1 1 104 0C291 175 252 213 239 231" fill="url(#pin)"/>
+<circle cx="239" cy="145" r="36" fill="#171510"/>
+<path d="M221 126v14q8 10 16 0v-14m-8 0v38m24 0v-38q-10 8-9 24h9" stroke="#f3d18d" fill="none" stroke-width="3.6" stroke-linecap="round"/>
+<rect x="24" y="23" width="412" height="53" rx="26" fill="#0d0d0d" stroke="#514837"/>
+<circle cx="53" cy="48" r="8" stroke="#dfc17c" stroke-width="2" fill="none"/><path d="M59 54l7 7" stroke="#dfc17c" stroke-width="2"/>
+<text x="81" y="56" fill="white" font-size="18">Restaurant in Zürich-Nord</text>
+<rect x="24" y="337" width="412" height="78" rx="16" fill="#10100f" stroke="#514837"/>
+<text x="45" y="369" font-size="20" font-weight="600" fill="#fff">Dein Restaurant</text>
+<text x="45" y="394" font-size="15" fill="#c7c3b8">Menü  ·  Route  ·  Reservation</text>
+<circle cx="393" cy="376" r="23" fill="#dfbf7d"/><path d="M385 384l16-16m-15 0h15v15" stroke="#191815" fill="none" stroke-width="2.5"/>
+</g><rect x="2" y="2" width="456" height="436" rx="28" stroke="#534935" fill="none"/>
+</svg>
+</section>
+<div class="band"><section class="steps" aria-label="Was ich prüfe">
+<article><small>01 / Suche</small><h3>Wer wird gefunden?</h3><p>Ich prüfe drei lokale Suchbegriffe und vergleiche dein Profil mit drei Betrieben in deiner Nähe.</p></article>
+<article><small>02 / Entscheidung</small><h3>Was sehen deine Gäste?</h3><p>Ich schaue mir deine Fotos, Öffnungszeiten und Bewertungen an. Finden Gäste die aktuelle Speisekarte?</p></article>
+<article><small>03 / Reservation</small><h3>Wie einfach ist die Buchung?</h3><p>Ich gehe den Weg vom Google-Eintrag bis zur Tischanfrage auf dem Handy durch und zeige dir mögliche Hürden.</p></article>
+</section></div>
+<section id="check"><div><div class="tag">Dein Gratis-Check</div><h2>Welchen Betrieb soll ich <em>prüfen?</em></h2>
+<p>Schick mir den Namen deines Restaurants und den Ort. Ich melde mich per E-Mail mit deinen drei wichtigsten nächsten Schritten.</p>
+<div class="person"><img src="assets/adem-buelbuel-founder.jpg" width="66" height="66" alt="Adem Bülbül"><div><strong>Adem Bülbül</strong><div class="note">Gründer von Aimpact · Zürich</div></div></div></div>
+<form method="post" action="https://formspree.io/f/mqeoqqgo">
+<input type="hidden" name="source" value="Aimpact Gastro 360°">
+<input type="hidden" name="_subject" value="Aimpact – Gratis Gastro-Check">
+<input type="text" hidden name="_gotcha" tabindex="-1" autocomplete="off">
+<label>Restaurant oder Café<input name="unternehmen" required maxlength="160" autocomplete="organization" pattern=".*\S.*"></label>
+<label>Ort oder Quartier<input name="standort" required maxlength="120" placeholder="z. B. Zürich-Oerlikon" pattern=".*\S.*"></label>
+<label>Deine E-Mail<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+<label class="consent"><input type="checkbox" name="datenschutz" value="Einverstanden" required><span>Ich bin damit einverstanden, dass Aimpact meine Angaben zur Bearbeitung der Anfrage über Formspree verarbeitet und mich per E-Mail kontaktiert. <a href="https://aimpact.ch/datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></span></label>
+<button class="btn" type="submit">Gratis Gastro-Check anfragen</button>
+</form></section>
+<section style="padding-bottom:36px">
+<details><summary>Brauche ich ein Reservationssystem?</summary><p>Nein. Wenn du Reservationen telefonisch annimmst, prüfe ich, ob Gäste deine Nummer schnell finden und direkt anrufen können.</p></details>
+<details><summary>Brauchst du Zugriff auf mein Google-Konto?</summary><p>Nein. Für den ersten Check nutze ich öffentlich sichtbare Informationen. Du brauchst mir keine Zugangsdaten zu schicken.</p></details>
+<details><summary>Was passiert nach dem Check?</summary><p>Du kannst die Tipps selbst umsetzen. Wenn du Unterstützung möchtest, besprechen wir den 90-Tage Maps-Sprint separat. Mit deiner Anfrage gehst du keine Verpflichtung ein.</p></details>
+</section></main>
+<footer><span>Aimpact · Zürich</span><div><a href="https://aimpact.ch/impressum.html">Impressum</a><a href="https://aimpact.ch/datenschutz.html">Datenschutz</a></div></footer>
+<script>
+const form=document.querySelector('form');
+const params=new URLSearchParams(location.search);
+for(const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']){
+ const value=params.get(key);
+ if(value && /^[a-z0-9_-]{1,90}$/i.test(value)){
+ const field=document.createElement('input');
+ field.type='hidden';field.name=key;field.value=value;form.append(field);
+ }
+}
+</script></body></html>

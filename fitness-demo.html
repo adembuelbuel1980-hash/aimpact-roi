@@ -51,20 +51,23 @@ footer{color:#bfbab2;font-size:13px;border-top:1px solid #333;padding-top:12px}f
 document.addEventListener("visibilitychange",()=>{if(document.hidden){cancel();silence()}});
 const $=s=>document.querySelector(s),log=$('#log'),orb=$('#orb'),mic=$('#mic'),input=$('input'),state=$('#state'),nav=$('nav');
 [12,25,41,21,52,34,16,28,11].forEach((h,i)=>{let a=document.createElement('i');a.style.cssText='--h:'+h+'px;--d:-'+i*.16+'s';orb.append(a)});
-const synth=window.speechSynthesis,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let synth=null,SR=null;
+try{if(window.speechSynthesis?.speak && window.SpeechSynthesisUtterance)synth=window.speechSynthesis}catch{}
+try{SR=window.SpeechRecognition||window.webkitSpeechRecognition}catch{}
 let watchdog;
 let sound=!!synth,utter=null,rec=null,timer,phase,slot,booked;
 const basic=['Probetraining','Preise','Kurse','Öffnungszeiten'],times=['Morgen 18 Uhr','Morgen 19 Uhr'];
 function show(t){state.textContent=t;orb.classList.toggle('active',!!(rec||utter))}
 function bubble(t,user=false){let a=document.createElement('article'),b=document.createElement('b');b.textContent=user?'Du':'Mia · Empfang';a.className=user?'you':'';a.append(b,document.createTextNode(t));log.append(a);log.scrollTop=log.scrollHeight}
-function silence(){clearTimeout(watchdog);if(utter||synth?.speaking||synth?.pending){utter=null;synth?.cancel()}if(!rec)show('Bereit für deine Frage')}
+function silence(){clearTimeout(watchdog);if(utter||synth?.speaking||synth?.pending){utter=null;try{synth?.cancel?.()}catch{}}if(!rec)show('Bereit für deine Frage')}
 let mode=0,lastPair;
 const pair=(de,ch)=>[de,ch],picker=$('#voices'),modes=[...document.querySelectorAll('#modes button')];
 const swiss=v=>/^de[-_]CH/i.test(v.lang),dial=v=>/^gsw/i.test(v.lang);
 let list=[],manual=false;
 function refresh(keep=true){
  const old=keep&&manual?picker.value:'';
- list=(synth?.getVoices()||[]).filter(v=>/^de([_-]|$)/i.test(v.lang)||(mode&&dial(v)));
+ let voices=[];try{voices=Array.from(synth?.getVoices?.()||[])}catch{}
+ list=voices.filter(v=>/^de([_-]|$)/i.test(v.lang)||(mode&&dial(v)));
  const score=v=>(dial(v)?100:swiss(v)?60:0)+(/premium/i.test(v.name)?12:/enhanced|erweitert/i.test(v.name)?8:0)+(/anna|petra|helena|marie|sandra|katja|amelie|vicki/i.test(v.name)?3:0);
  list.sort((a,b)=>score(b)-score(a));
  picker.replaceChildren(...list.map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)));
@@ -81,14 +84,15 @@ function switchMode(n){
 }
 modes.forEach((b,i)=>b.onclick=()=>switchMode(i));
 picker.onchange=()=>{manual=true;hint();replay()};
-synth?.addEventListener('voiceschanged',()=>refresh());refresh();
-function voice(t){
- silence();if(!sound)return;
+try{synth?.addEventListener?.('voiceschanged',()=>refresh())}catch{}refresh();
+function voice(t,standard=false){
+ silence();if(!sound){show(synth?'Ton aus · Zum Vorlesen auf «Antwort anhören» tippen':'Keine Sprachausgabe verfügbar. Bitte in Safari öffnen.');return}
  let u=utter=new SpeechSynthesisUtterance(t);
- const v=list[picker.selectedIndex];
- if(v)u.voice=v;u.lang=v?.lang||'de-CH';u.rate=mode ? .91 : .96;u.volume=1;
+ if(!list.length)refresh();
+ const v=standard?null:list[picker.selectedIndex];
+ u.lang=v?.lang||(standard?'de-DE':'de-CH');if(v)try{u.voice=v}catch{}u.rate=mode ? .91 : .96;u.volume=1;
  u.onstart=()=>{if(utter===u){clearTimeout(watchdog);show('Mia spricht …')}};
- u.onend=u.onerror=e=>{if(utter===u){clearTimeout(watchdog);utter=null;show(e.type==='error'?'Kein Ton? In Safari öffnen und «Mia anhören» antippen.':'Bereit für deine Frage')}};
+ u.onend=u.onerror=e=>{if(utter===u){clearTimeout(watchdog);utter=null;if(e.type==='error'&&!standard&&!['canceled','interrupted','not-allowed'].includes(e.error)){voice(t,true);return}show(e.type==='error'?'Kein Ton? In Safari öffnen und «Mia anhören» antippen.':'Bereit für deine Frage')}};
  show('Stimme startet …');
  watchdog=setTimeout(()=>{if(utter===u){silence();show('Sprachausgabe startet nicht. Bitte in Safari erneut versuchen.')}},5000);
  try{if(synth.paused)synth.resume();synth.speak(u)}catch{silence();show('Sprachausgabe nicht verfügbar. Bitte in Safari öffnen.')}
@@ -102,7 +106,7 @@ function reply(words,choices,read=true){lastPair=words;const t=words[mode];
  bubble(t);nav.replaceChildren();
  for(const x of choices|| (phase==='confirm'?['Ja, bestätigen','Andere Zeit','Abbrechen']:phase==='time'?[...times,'Abbrechen']:basic)){
  let b=document.createElement('button');b.textContent=x;b.onclick=()=>send(x);nav.append(b)}
- $('#listen').textContent=read?'▶ Antwort anhören':'▶ Mia anhören';if(read)voice(t);else show('Zum Tontest auf «Mia anhören» tippen')
+ $('#listen').textContent=read?'▶ Antwort anhören':'▶ Mia anhören';if(read)voice(t);else show(synth?'Zum Tontest auf «Mia anhören» tippen':'Keine Sprachausgabe verfügbar. Bitte in Safari öffnen.')
 }
 function reset(){cancel();silence();input.value='';log.replaceChildren();phase='';slot=booked='';reply(pair('Grüezi, ich bin Mia vom Studio Nord in Zürich. Möchtest du ein Probetraining vereinbaren oder hast du eine Frage zum Studio?',"Grüezi, da isch d Mia vom Studio Nord z Züri. Möchtsch es Probetraining abmache? Oder häsch e Frag zum Studio?"),basic,false)}
 $('#reset').onclick=reset;
@@ -140,7 +144,7 @@ function send(raw){
 }
 $('form').onsubmit=e=>{e.preventDefault();send(input.value);input.value=''};
 function cancel(){let old=rec;rec=null;clearTimeout(timer);if(old)try{old.abort()}catch{}mic.classList.remove('live');$('#mic span').textContent=SR?'Tippen und sprechen':'Über die Tastatur diktieren';show('Bereit für deine Frage')}
-function fail(){cancel();show('Bitte ins Textfeld tippen und per Tastatur diktieren.');input.focus()}
+function fail(reason=''){cancel();show(reason+'Bitte ins Textfeld tippen und per Tastatur diktieren.');input.focus()}
 mic.onclick=()=>{
  if(rec){cancel();return}
  silence();if(!SR)return fail();
@@ -148,7 +152,7 @@ mic.onclick=()=>{
  const r=rec=new SR();r.lang='de-CH';r.interimResults=false;r.continuous=false;
  r.onstart=()=>{if(rec===r)show('Ich höre zu …')};
  r.onresult=e=>{if(rec!==r)return;const t=e.results[0][0].transcript;cancel();if(t.trim())send(t);else fail()};
- r.onerror=()=>{if(rec===r)fail()};
+ r.onerror=e=>{if(rec===r)fail(({'not-allowed':'Mikrofon oder Spracherkennung gesperrt. ','no-speech':'Keine Sprache erkannt. ','network':'Sprachdienst offline. ','audio-capture':'Mikrofon nicht verfügbar. '})[e?.error]||'')};
  r.onend=()=>{if(rec===r){cancel();show('Nichts erkannt. Bitte nochmals tippen.')}};
  mic.classList.add('live');$('#mic span').textContent='Aufnahme abbrechen';show('Mikrofon startet …');r.start();timer=setTimeout(()=>{if(rec===r)fail()},20000)
  }catch{fail()}

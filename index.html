@@ -38,7 +38,7 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ProfessionalService",
+      "@type": "Organization",
       "name": "Aimpact",
       "url": "https://aimpact.ch/",
       "description": "Digitalmarketing, Local SEO, Webdesign und KI-Automatisierung für Unternehmen in Zürich.",
@@ -67,16 +67,34 @@
       },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Maps-Angebote",
+        "name": "Leistungen von Aimpact",
         "itemListElement": [
           {
             "@type": "Offer",
-            "name": "90-Tage Maps-Sprint",
+            "name": "90-Tage Maps-Sprint – regulär",
             "price": 2490,
             "priceCurrency": "CHF",
             "itemOffered": {
               "@type": "Service",
-              "name": "Local SEO und Google Maps Betreuung"
+              "@id": "https://aimpact.ch/#maps-sprint",
+              "name": "90-Tage Maps-Sprint",
+              "provider": {
+                "@id": "https://aimpact.ch/#business"
+              },
+              "url": "https://aimpact.ch/#angebot",
+              "serviceType": "Local SEO und Google Maps Betreuung"
+            },
+            "url": "https://aimpact.ch/#angebot"
+          },
+          {
+            "@type": "Offer",
+            "name": "90-Tage Maps-Sprint – Pilotprojekt Zürich-Nord",
+            "price": 990,
+            "priceCurrency": "CHF",
+            "url": "https://aimpact.ch/#angebot",
+            "description": "Für drei Restaurants oder Cafés in Oerlikon, Schwamendingen und Umgebung. Teilnahme mit vereinbarter Fallstudie und ehrlichem Feedback mit Foto. Veröffentlichung nur nach schriftlicher Freigabe.",
+            "itemOffered": {
+              "@id": "https://aimpact.ch/#maps-sprint"
             }
           },
           {
@@ -86,14 +104,22 @@
             "priceCurrency": "CHF",
             "itemOffered": {
               "@type": "Service",
-              "name": "Google-Profil prüfen"
-            }
+              "name": "Gratis Maps-Check",
+              "provider": {
+                "@id": "https://aimpact.ch/#business"
+              },
+              "url": "https://aimpact.ch/#maps-anfrage"
+            },
+            "url": "https://aimpact.ch/#maps-anfrage"
           },
           {
             "@type": "Offer",
+            "url": "https://aimpact.ch/digital-marketing-zuerich.html",
             "itemOffered": {
               "@type": "Service",
-              "name": "Digitalmarketing",
+              "@id": "https://aimpact.ch/digital-marketing-zuerich.html#service",
+              "name": "Digital Marketing in Zürich",
+              "url": "https://aimpact.ch/digital-marketing-zuerich.html",
               "provider": {
                 "@id": "https://aimpact.ch/#business"
               }
@@ -101,9 +127,12 @@
           },
           {
             "@type": "Offer",
+            "url": "https://aimpact.ch/ki-automatisierung-zuerich.html",
             "itemOffered": {
               "@type": "Service",
-              "name": "Webdesign",
+              "@id": "https://aimpact.ch/ki-automatisierung-zuerich.html#service",
+              "name": "KI & Automatisierung in Zürich",
+              "url": "https://aimpact.ch/ki-automatisierung-zuerich.html",
               "provider": {
                 "@id": "https://aimpact.ch/#business"
               }
@@ -111,9 +140,38 @@
           },
           {
             "@type": "Offer",
+            "url": "https://aimpact.ch/webdesign-zuerich.html",
             "itemOffered": {
               "@type": "Service",
-              "name": "KI-Automatisierung",
+              "@id": "https://aimpact.ch/webdesign-zuerich.html#service",
+              "name": "Webdesign für KMU in Zürich",
+              "url": "https://aimpact.ch/webdesign-zuerich.html",
+              "provider": {
+                "@id": "https://aimpact.ch/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://aimpact.ch/local-seo-fitnessstudios-zuerich.html",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://aimpact.ch/local-seo-fitnessstudios-zuerich.html#service",
+              "name": "Local SEO für Fitnessstudios in Zürich",
+              "url": "https://aimpact.ch/local-seo-fitnessstudios-zuerich.html",
+              "provider": {
+                "@id": "https://aimpact.ch/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://aimpact.ch/local-seo-gastronomie-zuerich.html",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://aimpact.ch/local-seo-gastronomie-zuerich.html#service",
+              "name": "Local SEO für Gastronomie in Zürich",
+              "url": "https://aimpact.ch/local-seo-gastronomie-zuerich.html",
               "provider": {
                 "@id": "https://aimpact.ch/#business"
               }
@@ -161,6 +219,20 @@
           }
         }
       ]
+    },
+    {
+      "@type": "AudioObject",
+      "@id": "https://aimpact.ch/#mia",
+      "name": "Telefon-KI – Beispielanruf mit Mia",
+      "description": "KI-generierte Begrüssung im fiktiven Fitnessstudio Studio Nord. Keine echte Buchung.",
+      "contentUrl": "https://aimpact.ch/assets/mia-studio.mp3",
+      "encodingFormat": "audio/mpeg",
+      "publisher": {
+        "@id": "https://aimpact.ch/#business"
+      },
+      "about": {
+        "@id": "https://aimpact.ch/ki-automatisierung-zuerich.html#service"
+      }
     }
   ]
 }</script>

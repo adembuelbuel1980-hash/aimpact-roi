@@ -1,8 +1,10 @@
 # Aimpact
 
-> Digitalmarketing, Local SEO, Webdesign und KI-Automatisierung für lokale KMU in Zürich, Schweiz. Aimpact bietet einen kostenlosen persönlichen Maps-Check sowie einen 90-Tage Maps-Sprint für Gastronomiebetriebe an. Regionaler Fokus des Restaurant-Piloten: Zürich-Nord.
+> Digitalmarketing, Local SEO, Webdesign, Social Media und KI-Automatisierung für lokale KMU in Zürich, Schweiz. Aimpact bietet einen kostenlosen persönlichen Maps-Check sowie einen 90-Tage Maps-Sprint für Gastronomiebetriebe an. Regionaler Fokus des Restaurant-Piloten: Zürich-Nord.
 
 ## Leistungen und Kontakt
+- [Google Maps & lokale Sichtbarkeit](https://aimpact.ch/google-maps-zuerich.html): 90 Tage · CHF 2’490.
+- [Social Media & Content](https://aimpact.ch/social-media-zuerich.html): Ab CHF 290 pro Monat.
 - [Startseite](https://aimpact.ch/): Digitalmarketing, KI-Automatisierung, Webdesign und Maps-Angebote.
 - [Local SEO für Gastronomie](https://aimpact.ch/local-seo-gastronomie-zuerich.html): Google Maps, Bewertungen, Website und KI-Sichtbarkeit.
 - [Gratis Maps-Check anfragen](https://aimpact.ch/#maps-anfrage): persönliche Anfrage.

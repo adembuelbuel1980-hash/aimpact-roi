@@ -49,14 +49,15 @@
 
   const trigger = document.querySelector('[data-cookie-settings]');
   const host = document.createElement('div');
-  document.body.append(host);
+  const slot = document.getElementById('privacy-slot');
+  (slot || document.body).append(host);
   const root = host.attachShadow({mode:'open'});
   root.innerHTML = `
     <style>
       :host{all:initial}
-      section{box-sizing:border-box;position:fixed;z-index:2147483646;bottom:calc(14px + env(safe-area-inset-bottom));left:14px;width:min(440px,100vw - 28px);max-height:85vh;max-height:85dvh;overflow:auto;background:#131311;color:#f9f6ef;border:1px solid #75603b;border-radius:18px;padding:21px;box-shadow:0 12px 48px #0009;font:15px/1.48 system-ui,sans-serif;text-align:left}
-      h2{margin:0;font-size:21px;letter-spacing:-.4px}
-      p{margin:9px 0 15px;color:#dedbd4}
+      section{box-sizing:border-box;position:fixed;z-index:2147483646;bottom:calc(14px + env(safe-area-inset-bottom));right:14px;width:min(440px,100vw - 28px);max-height:85vh;max-height:85dvh;overflow:auto;background:#131311;color:#f9f6ef;border:1px solid #75603b;border-radius:18px;padding:16px;box-shadow:0 12px 48px #0009;font:15px/1.48 system-ui,sans-serif;text-align:left}
+      h2{margin:0;font-size:18px;letter-spacing:-.4px}
+      p{margin:6px 0 12px;color:#dedbd4}
       a,.link{color:#efcf89;text-decoration:underline;text-underline-offset:3px}
       div{display:flex;gap:10px}
       button{cursor:pointer;font:inherit}
@@ -67,12 +68,20 @@
       input{width:21px;height:21px;accent-color:#e4bd69}
       :focus-visible{outline:3px solid white;outline-offset:3px}
       @media(max-width:380px){section{padding:16px;font-size:14px}}
+      section.inline{position:static;width:min(90%,1100px);max-height:none;margin:14px auto;box-shadow:none}
+      @media(min-width:900px){
+        .inline article{display:grid;grid-template-columns:1fr minmax(288px,32%) auto;gap:18px;align-items:center}
+        .inline article p,.inline .link{margin:0}
+        .inline h2{margin-bottom:4px}
+      }
+      [hidden]{display:none!important}
+      @media(max-width:360px){section{padding:12px;font-size:13px}div{gap:6px}div button{padding:4px}}
       @media print{section{display:none}}
     </style>
     <section hidden role="dialog" aria-labelledby="title">
       <h2 id="title" tabindex="-1">Cookies bei Aimpact</h2>
       <article>
-        <p>Mit deiner Zustimmung nutzen wir Google Analytics, um Seitenaufrufe und Anfragen zu zählen. Dabei können Daten in die USA gelangen. Ohne Zustimmung bleibt die Analyse aus. <a href="/datenschutz.html#cookies">Datenschutz</a></p>
+        <p>Nur mit deiner Zustimmung zählt Google Analytics Aufrufe und Anfragen. Daten können in die USA gelangen. <a href="/datenschutz.html#cookies">Datenschutz</a></p>
         <div><button id="no">Alle ablehnen</button><button id="yes">Alle akzeptieren</button></div>
         <button class="link" id="more">Einstellungen</button>
       </article>
@@ -86,6 +95,7 @@
   const get = selector => root.querySelector(selector);
   const panel = get('section');
   function show(details, focus = true) {
+    panel.classList.toggle('inline', Boolean(slot && !focus));
     panel.hidden = false;
     get('article').hidden = details;
     get('aside').hidden = !details;

@@ -407,16 +407,91 @@ footer{padding-bottom:115px}
 #leistungen article p{margin-bottom:20px}
 #leistungen article strong{margin-top:auto}
 #leistungen .more{margin-top:10px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ffdd9b;outline-offset:4px}
+#kontakt{max-width:900px}
+#kontakt select{background:#101113;color:white;font:inherit;border:1px solid #777;border-radius:7px;padding:10px;width:min(100%,310px)}
+.branch-label{display:block;margin:18px 0 5px}
+#contact-tabs{display:flex;gap:20px}
+#contact-tabs label{display:flex;align-items:center;gap:6px;cursor:pointer}
+#contact-tabs input{width:18px;height:18px;margin:0;accent-color:var(--gold)}
+#contact-tabs:not([hidden])~div label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.maps-form-grid{margin:16px 0}
+#kontakt .maps-consent{margin:13px 0}
+#kontakt #maps-contact-note{font-size:15px}
+#maps-request-status:empty{margin:0}
+#kontakt #maps-request-status{scroll-margin:24px}
+.credential{color:var(--gold);margin-bottom:14px}
+#adem h2{margin-bottom:12px}
+#adem .portrait{max-width:290px}
+section:not(.hero){padding:58px 0}
+#leistungen .grid{gap:26px 5vw}
+#leistungen article{padding-top:16px}
+#leistungen article p{margin-bottom:10px}
+#leistungen article h3{margin-top:8px}
+#leistungen .more{margin-top:6px}
+#leistungen .grid{margin-top:20px}
+#menu{min-height:44px;min-width:38px}
+@media(max-width:760px){
+header{height:62px}
+header .btn{display:flex;margin-right:4px;font-size:12px;padding:10px 8px}
+.logo{font-size:21px}.logo svg{width:24px}
+.hero .wrap{padding:36px 0 162px}
+.scene{height:207px}.scene:after{background:linear-gradient(#08090a,rgba(8,9,10,.85) 17%,transparent 46%,transparent 74%,#08090a)}.actions a:not(.btn){text-shadow:0 1px 3px #000}
+.pin{bottom:65px;width:38px}
+.hero p{font-size:16px}
+h2{font-size:clamp(30px,8vw,38px);margin:12px 0 18px}
+section:not(.hero){padding:34px 0}
+.split{gap:20px}.switch{margin-top:16px}
+details{padding:14px 0}summary{font-size:18px}
+#adem .portrait{width:134px;justify-self:start}
+#leistungen article{display:grid;grid-template-columns:34px 1fr;gap:6px 12px}
+#leistungen article h3{font-size:21px;margin:0}
+#leistungen article :is(p,strong,a){grid-column:2;margin:0;font-size:16px}
+#leistungen article svg{width:25px;height:25px}
+#kontakt #maps-request-button{width:100%;padding:14px 8px}
+footer{gap:14px 20px;padding:25px 0 40px}
+}
+@media(max-width:360px){.logo{font-size:19px}.logo svg{width:20px}header .btn{font-size:11px}.switch button{padding:9px;font-size:14px}}
 </style></head><body>
 <header>
-<div class="wrap row"><a class="logo" href="#main-content"><svg viewBox="0 0 44 40" fill="#edc277"><path d="M0 38 19 2h7L7 38zm15 0 11-21 4 8-7 13zm14-28 15 28h-8L25 17z"/></svg>Aimpact</a><nav id="navLinks"><a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a><a href="#angebot">Maps-Sprint</a><a href="#mia">Telefon-KI</a><a href="#faq">FAQ</a></nav><a class="btn btn-primary" href="#maps-anfrage">Gratis Maps-Check</a><button id="menu" aria-label="Menü" aria-expanded="false" aria-controls="navLinks">☰</button></div></header>
+<div class="wrap row"><a class="logo" href="#main-content"><svg viewBox="0 0 44 40" fill="#edc277"><path d="M0 38 19 2h7L7 38zm15 0 11-21 4 8-7 13zm14-28 15 28h-8L25 17z"/></svg>Aimpact</a><nav id="navLinks"><a href="#ablauf">Ablauf</a><a href="#leistungen">Leistungen</a><a href="#angebot">Maps-Sprint</a><a href="#mia">Telefon-KI</a><a href="#faq">FAQ</a></nav><a class="btn btn-primary" href="#maps-anfrage">Gratis Maps-Check</a><button id="menu" aria-label="Menü" aria-expanded="false" aria-controls="navLinks">☰</button></div></header>
 <main id="main-content"><section class="hero"><div class="scene"></div><div class="pin" aria-hidden="true"><svg viewBox="0 0 80 100"><defs><linearGradient id="g" x2="1" y2=".6"><stop stop-color="#b17123"/><stop offset=".33" stop-color="#ffe7a7"/><stop offset=".68" stop-color="#eab352"/><stop offset="1" stop-color="#995814"/></linearGradient></defs><path fill="url(#g)" fill-rule="evenodd" stroke="#ffda88" d="M40 98Q2 60 2 40a38 38 0 1 1 76 0Q78 60 40 98M40 23a16 16 0 1 0 .01 0"/></svg></div>
 <div class="wrap">
 <div class="tag">Digital Marketing & KI · Zürich</div><h1>Lokal gefunden.<br><em>Öfter gebucht.</em></h1>
-<p>Ich helfe Restaurants und Fitnessstudios in Zürich, auf Google Maps sichtbar zu werden und die Buchung auf dem Handy zu vereinfachen.</p>
-<div class="actions"><a class="btn btn-primary" href="#maps-anfrage"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Gratis Maps-Check</a><a href="#ablauf">So funktioniert’s</a></div>
+<p>Ich prüfe, wie Kunden dein Restaurant oder Fitnessstudio in Zürich auf Google Maps finden. Du erhältst drei konkrete Tipps für mehr Reservationen oder Probetrainings.</p>
+<div class="actions"><a class="btn btn-primary" href="#maps-anfrage"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Gratis Maps-Check</a><a href="#ablauf">So läuft’s ab</a></div>
 </div></section>
 
+<div id="privacy-slot"></div>
+<section id="ablauf">
+<div class="wrap split"><div><div class="tag">Gratis Maps-Check</div><h2 id="problem">Was sehen deine Kunden?</h2><p>Wähle deine Branche. Diese Fragen prüfe ich für dich auf Google Maps und deiner Website.</p><div class="switch"><button aria-pressed="true">Gastronomie</button><button aria-pressed="false">Fitnessstudio</button></div><a class="more" id="branche" href="/local-seo-gastronomie-zuerich.html">Local SEO für Gastronomie</a></div><div id="examples" aria-live="polite"></div></div></section>
+<section id="maps-anfrage">
+<div class="wrap" id="kontakt"><div class="tag">Kostenlos und unverbindlich</div><h2>Gratis Maps-Check anfragen</h2><p>Ich prüfe drei lokale Suchbegriffe und vergleiche dein Profil mit drei Mitbewerbern. Du erhältst drei persönliche Empfehlungen. Ich brauche keinen Zugang zu deinem Konto.</p><form id="maps-request-form" action="https://formspree.io/f/mqeoqqgo" method="POST">
+          <input type="hidden" name="source" value="Aimpact Startseite – persönlicher Maps-Check und Offerte">
+          <input type="hidden" name="_subject" value="Aimpact: Gratis Maps-Check angefragt">
+          <div style="display:none" aria-hidden="true"><label>Dieses Feld leer lassen<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+          <label class="branch-label" for="business-type">Deine Branche</label>
+<select name="branche" id="business-type"><option>Gastronomie</option><option>Fitnessstudio</option><option>Anderer Betrieb</option></select>
+<div class="maps-form-grid">
+            <div><label for="maps-name">Name *</label><input id="maps-name" name="name" pattern=".*\S.*" autocomplete="name" required maxlength="120"></div>
+            <div><label for="maps-restaurant">Betrieb und Ort *</label><input placeholder="z. B. Café Seeblick, Zürich" id="maps-restaurant" name="unternehmen" pattern=".*\S.*" autocomplete="organization" required maxlength="160"></div>
+            <div><div id="contact-tabs" role="radiogroup" aria-label="Wie soll ich dich erreichen?" hidden><label><input type="radio" name="antwort" value="E-Mail" checked> E-Mail</label><label><input type="radio" name="antwort" value="Telefon"> Telefon</label></div><div id="email-box"><label for="maps-email">E-Mail</label><input id="maps-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="maps-contact-note"></div>
+            <div id="tel-box"><label for="maps-phone">Telefon</label><input id="maps-phone" pattern="(?=(?:[^0-9]*[0-9]){7,15}[^0-9]*$)[+0-9 \(\).\-]+" title="Bitte 7 bis 15 Ziffern eingeben" name="telefon" type="tel" autocomplete="tel" maxlength="40" aria-describedby="maps-contact-note"></div>
+          </div>
+<div><label for="maps-website">Website oder Google-Profil (optional)</label><input type="text" id="maps-website" name="website_oder_google_profil" inputmode="url" maxlength="2048"></div>
+          </div>
+          <label class="maps-consent"><input type="checkbox" id="pilot-interest" name="interesse_pilotplatz" value="Ja"><span>Ich interessiere mich auch für den 90-Tage-Sprint für Restaurants und Cafés in Zürich-Nord (CHF 990).</span></label>
+          <p id="maps-contact-note" class="muted">Eine Kontaktangabe reicht. Du kannst auch direkt an <a href="mailto:info@aimpact.ch">info@aimpact.ch</a> schreiben.</p>
+          <label class="maps-consent"><input type="checkbox" name="datenschutz" value="Einverstanden" required><span>Ich bin damit einverstanden, dass Aimpact meine Angaben für diese Anfrage verwendet. <a href="datenschutz.html">Datenschutz</a></span></label>
+          <button class="btn btn-primary" id="maps-request-button" type="submit">Gratis Maps-Check anfragen</button>
+          <p id="maps-request-status" role="status" aria-live="polite"></p>
+          <noscript><p>Auch ohne JavaScript kannst du dieses Formular absenden. Gib bitte eine gültige E-Mail-Adresse oder Telefonnummer an. Anschliessend öffnet sich die Bestätigungsseite des Formulardiensts.</p></noscript>
+        <p id="maps-checklist-thanks" class="muted" hidden style="margin-top:14px">Bis dahin kannst du selbst loslegen: <a href="/google-check-restaurants.html">Google-Checkliste für Restaurants und Cafés öffnen</a>.</p>
+        </form></div></section>
+<section id="adem">
+<div class="wrap split"><img class="portrait" width="900" height="1200" loading="lazy" src="/assets/adem-buelbuel-founder.jpg" alt="Adem Bülbül, Gründer von Aimpact"><div><div class="tag">Dein Ansprechpartner</div><h2>Ich bin Adem Bülbül.</h2><p class="credential">Digital Marketing Manager · KV Business School Zürich, 2026</p><p>Aus rund 25 Jahren in der Fitnessbranche weiss ich, wie schnell eine Anfrage im Alltag untergeht. Mit Aimpact helfe ich Betrieben in Zürich, den Weg vom ersten Kontakt bis zur Buchung zu vereinfachen.</p><a class="more" href="https://maps.app.goo.gl/1RRbuTja7Wb4h2Lr5?g_st=ic">Profil und Rezensionen auf Google Maps</a><p><a class="more" href="/bewertung.html">Zusammenarbeit bewerten</a></p>
+<details><summary>Meine Weiterbildung</summary><p>Digital Marketing Manager/-in<br>KV Business School Zürich<br>14. September bis 10. Dezember 2026<br>In meiner Abschlussarbeit habe ich die lokale Sichtbarkeit von Aimpact untersucht.</p></details></div></div></section>
 <section id="leistungen">
 <div class="wrap"><div class="tag">Leistungen</div><h2>Von der Suche bis zur Buchung.</h2>
 <p style="margin:16px 0 28px"><a style="color:var(--gold);text-decoration:underline;text-underline-offset:4px" href="/digital-marketing-zuerich.html">Digital Marketing in Zürich – Beispiele und Preise für KMU</a></p><p><a class="more" href="/ratgeber.html">Zum Ratgeber mit Kostenrechnern und Praxistipps →</a></p>
@@ -426,10 +501,6 @@ footer{padding-bottom:115px}
 <article><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg><h3>Social Media &amp; Content</h3><p>Ich plane und schreibe Beiträge zu deinen Aktionen, vom Burger-Freitag bis zum neuen Gruppenkurs.</p><strong>Ab CHF 290 pro Monat</strong><a class="more" href="/social-media-zuerich.html">Zur Social-Media-Betreuung →</a></article>
 <article><svg viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg><h3>KI &amp; Telefonassistent</h3><p>Während dein Team Gäste betreut, kann ein KI-Assistent häufige Fragen beantworten und Rückrufwünsche aufnehmen.</p><strong>Preis auf Anfrage</strong><a class="more" href="/ki-automatisierung-zuerich.html">Zur Telefon-KI →</a></article>
 </div></div></section>
-
-<section id="ablauf">
-<div class="wrap split"><div><div class="tag">Gratis Maps-Check</div><h2 id="problem">Was sehen deine Kunden?</h2><p>Ich bin Adem Bülbül, Gründer von Aimpact. Ich prüfe dein Profil persönlich und zeige dir die drei wichtigsten Verbesserungen.</p><div class="switch"><button aria-pressed="true">Gastronomie</button><button aria-pressed="false">Fitnessstudio</button></div><a class="more" id="branche" href="/local-seo-gastronomie-zuerich.html">Local SEO für Gastronomie</a></div><div id="examples" aria-live="polite"></div></div></section>
-
 <section id="angebot">
 <div class="wrap split"><div><div class="tag">Pilotprojekt · Zürich-Nord</div><h2>90-Tage Maps-Sprint</h2><p>Für Restaurants und Cafés in Oerlikon, Schwamendingen und Umgebung.</p><a class="more" href="/google-check-restaurants.html">Google-Profil in 5 Minuten selbst prüfen</a></div><div><h3 id="nachvollziehbar">CHF 990 im Pilotprojekt</h3><p>Regulär CHF 2’490. Ich überarbeite dein Profil, optimiere den Weg zur Reservation und veröffentliche acht Beiträge. Jeden Monat schauen wir uns die Zahlen gemeinsam an.</p>
 <details><summary>Was ist im Sprint enthalten?</summary><ul>
@@ -441,40 +512,13 @@ footer{padding-bottom:115px}
 </ul><p style="margin-top:15px"><strong>Meine Umsetzungszusage:</strong> Die vereinbarten Schritte für Profil, Bewertungsablauf und Tracking sind bis Tag 30 umgesetzt. Verzögere ich einen Schritt, erhältst du einen zusätzlichen Betreuungsmonat ohne Zusatzkosten. Voraussetzungen klären wir schriftlich.</p>
 </details>
 <details><summary>Was gehört zur Teilnahme?</summary><p>Ich suche drei Pilotbetriebe und betreue dich jede Woche persönlich. Für die Fallstudie vereinbaren wir Vorher-Nachher-Kennzahlen und ein ehrliches Feedback mit Foto. Du gibst vorab schriftlich frei, was veröffentlicht werden darf. Alle Konditionen stehen in der Offerte.</p></details><a class="btn btn-primary" href="#maps-anfrage">Gratis Maps-Check für den Pilotplatz</a></div></div></section>
-
 <section id="mia">
 <div class="wrap split"><div><div class="tag">Telefon-KI · Hörbeispiel</div><h2>Am Empfang mit <em>Mia.</em></h2><p>Wie klingt ein Anruf im Fitnessstudio? Hör dir die Begrüssung an oder probiere die Demo auf Hochdeutsch und Züridütsch aus.</p><a class="more" href="/fitness-demo.html">Gespräch mit Mia ausprobieren</a></div><div class="voice"><p id="quote">Grüezi, ich bin Mia vom Studio Nord in Zürich. Möchtest du ein Probetraining vereinbaren oder hast du eine Frage zum Studio?</p><audio id="listen" controls preload="none" aria-label="Beispielanruf mit Mia" src="/assets/mia-studio.mp3" style="width:100%;display:block;margin:22px 0 10px"></audio><small>KI-Stimme · Fiktives Studio · Keine echte Buchung</small><br><a class="more" href="/assets/mia-studio.mp3">Hörbeispiel separat öffnen</a></div></div></section>
-
-<section id="adem">
-<div class="wrap split"><img class="portrait" width="900" height="1200" loading="lazy" src="/assets/adem-buelbuel-founder.jpg" alt="Adem Bülbül, Gründer von Aimpact"><div><div class="tag">Dein Ansprechpartner</div><h2>Ich bin Adem Bülbül.</h2><p>Aus rund 25 Jahren in der Fitnessbranche weiss ich, wie schnell eine Anfrage im Alltag untergeht. Mit Aimpact helfe ich Betrieben in Zürich, den Weg vom ersten Kontakt bis zur Buchung zu vereinfachen.</p><h3>Digital Marketing Manager</h3><p>Weiterbildung an der KV Business School Zürich, 2026. In meiner Abschlussarbeit habe ich die lokale Sichtbarkeit von Aimpact untersucht.</p><a class="more" href="https://maps.app.goo.gl/1RRbuTja7Wb4h2Lr5?g_st=ic">Aimpact auf Google Maps</a><p><a class="more" href="/bewertung.html">Zusammenarbeit bewerten</a></p>
-<details><summary>Bildungsbestätigung</summary><p>Digital Marketing Manager/-in<br>KV Business School Zürich<br>14. September bis 10. Dezember 2026</p></details></div></div></section>
-
 <section id="faq">
 <div class="wrap split"><div><div class="tag">FAQ</div><h2>Häufige Fragen</h2></div><div>
 <details><summary>Ist der Check wirklich gratis?</summary><p>Ja. Du erhältst drei konkrete Empfehlungen und entscheidest danach selbst, ob du Unterstützung bei der Umsetzung möchtest.</p></details>
 <details><summary>Brauchst du Zugang zu meinem Profil?</summary><p>Für den ersten Check reichen dein Betriebsname, der Standort und eine Kontaktmöglichkeit. Ich prüfe die öffentlich sichtbaren Angaben.</p></details>
-<details><summary>Wie messen wir den Erfolg?</summary><p>Wir halten die Ausgangswerte fest und vergleichen jeden Monat die verfügbaren Daten zu Anrufen, Wegbeschreibungen und Website-Klicks. Eine bestimmte Platzierung oder Anzahl Buchungen kann ich nicht garantieren.</p></details></div></div></section>
-<section id="maps-anfrage">
-<div class="wrap" id="kontakt"><div class="tag">Kostenlos und unverbindlich</div><h2>Gratis Maps-Check anfragen</h2><p>Ich prüfe dein Google-Profil, drei lokale Suchbegriffe und drei Mitbewerber. Du erhältst drei konkrete Empfehlungen für deinen Betrieb.</p><form id="maps-request-form" action="https://formspree.io/f/mqeoqqgo" method="POST">
-          <input type="hidden" name="source" value="Aimpact Startseite – persönlicher Maps-Check und Offerte">
-          <input type="hidden" name="_subject" value="Aimpact: Gratis Maps-Check angefragt">
-          <div style="display:none" aria-hidden="true"><label>Dieses Feld leer lassen<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-          <div class="maps-form-grid">
-            <div><label for="maps-name">Name *</label><input id="maps-name" name="name" autocomplete="name" required maxlength="120"></div>
-            <div><label for="maps-restaurant">Restaurant / Café / Betrieb *</label><input id="maps-restaurant" name="unternehmen" autocomplete="organization" required maxlength="160"></div>
-            <div><label for="maps-email">E-Mail</label><input id="maps-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="maps-contact-note"></div>
-            <div><label for="maps-phone">Telefon</label><input id="maps-phone" name="telefon" type="tel" autocomplete="tel" maxlength="40" aria-describedby="maps-contact-note"></div>
-            <div><label for="maps-location">Ort / Adresse (optional)</label><input id="maps-location" name="standort" autocomplete="street-address" maxlength="240"></div>
-            <div><label for="maps-website">Website oder Google-Profil (optional)</label><input id="maps-website" name="website_oder_google_profil" type="text" inputmode="url" maxlength="2048"></div>
-          </div>
-          <label class="maps-consent"><input type="checkbox" id="pilot-interest" name="interesse_pilotplatz" value="Ja"><span>Ich interessiere mich für einen Pilotplatz zum Vorzugspreis.</span></label>
-          <p id="maps-contact-note" class="muted">Bitte gib mindestens eine Kontaktmöglichkeit an: E-Mail oder Telefon. Du kannst auch direkt an <a href="mailto:info@aimpact.ch">info@aimpact.ch</a> schreiben.</p>
-          <label class="maps-consent"><input type="checkbox" name="datenschutz" value="Einverstanden" required><span>Ich bin damit einverstanden, dass Aimpact meine Angaben für diese Anfrage verwendet. <a href="datenschutz.html">Datenschutz</a></span></label>
-          <button class="btn btn-primary" id="maps-request-button" type="submit">Gratis Maps-Check anfragen</button>
-          <p id="maps-request-status" role="status" aria-live="polite"></p>
-          <noscript><p>Auch ohne JavaScript kannst du dieses Formular absenden. Gib bitte eine gültige E-Mail-Adresse oder Telefonnummer an. Anschliessend öffnet sich die Bestätigungsseite des Formulardiensts.</p></noscript>
-        <p id="maps-checklist-thanks" class="muted" hidden style="margin-top:14px">Danke für deine Anfrage. Hier ist dein zusätzliches Dankeschön: <a href="/google-check-restaurants.html">Google-Checkliste für Restaurants und Cafés öffnen</a>.</p>
-        </form></div></section></main>
+<details><summary>Wie messen wir den Erfolg?</summary><p>Wir halten die Ausgangswerte fest und vergleichen jeden Monat die verfügbaren Daten zu Anrufen, Wegbeschreibungen und Website-Klicks. Eine bestimmte Platzierung oder Anzahl Buchungen kann ich nicht garantieren.</p></details></div></div></section></main>
 <footer class="wrap"><span>© Aimpact · Zürich</span><a href="/ratgeber.html">Ratgeber</a><a href="/digital-marketing-zuerich.html">Digital Marketing</a><a href="https://check.aimpact.ch/website-check">Technischer Website-Check</a><a href="/local-seo-fitnessstudios-zuerich.html">Local SEO für Fitnessstudios</a><a href="mailto:info@aimpact.ch">info@aimpact.ch</a><a href="https://aimpact.ch/impressum.html">Impressum</a><a href="https://aimpact.ch/datenschutz.html">Datenschutz</a> <button type="button" data-cookie-settings style="appearance:none;background:transparent;border:none;color:inherit;font:inherit;cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-offset:3px">Cookie-Einstellungen</button></footer>
 <script defer src="/aimpact-consent.js" data-ga="G-FJJD9PCMZ3"></script>
 <script>
@@ -482,10 +526,21 @@ const q=s=>document.querySelector(s),menu=q('#menu'),nav=q('nav');
 function toggle(on){nav.classList.toggle('open',on);menu.setAttribute('aria-expanded',on);menu.textContent=on?'×':'☰'}
 menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
 document.addEventListener('keydown',event=>{if(event.key === 'Escape' && nav.classList.contains('open')){toggle(false);menu.focus()}});
-document.querySelectorAll('.btn-primary').forEach(a=>a.onclick=()=>{toggle(false);if(a.closest('#angebot'))q('#pilot-interest').checked=true;window.gtag?.('event','maps_check_click',{placement:a.closest('header')?'header':a.closest('#angebot')?'pilot':'hero'})});
+document.querySelectorAll('a.btn-primary').forEach(a=>a.onclick=()=>{toggle(false);if(a.closest('#angebot')){pick(0);q('#pilot-interest').checked=true;}window.gtag?.('event','maps_check_click',{placement:a.closest('header')?'header':a.closest('#angebot')?'pilot':'hero'})});
 q('#listen').addEventListener('playing',()=>window.gtag?.('event','mia_play'),{once:true});
 const sets=[[['Ist heute Abend geöffnet?','Ich vergleiche die Öffnungszeiten auf Google mit deiner Website und prüfe, ob Sonderöffnungszeiten klar erkennbar sind.'],['Was steht auf der Karte?','Ich prüfe, ob die Speisekarte direkt im Profil verlinkt und auf dem Handy ohne Zoomen lesbar ist.'],['Wie reserviere ich einen Tisch?','Ich folge dem Reservationslink bis zur Auswahl von Datum, Uhrzeit und Personenzahl. Dabei sehe ich, wo Gäste stecken bleiben könnten.']],[['Passt das Studio zu mir?','Ich prüfe, ob Kategorien, Fotos und Trainingsangebote einen klaren Eindruck von deinem Studio vermitteln.'],['Wann läuft mein Kurs?','Ich suche vom Google-Profil aus den aktuellen Kursplan und prüfe, ob Uhrzeit und Standort leicht zu finden sind.'],['Wie buche ich ein Probetraining?','Ich teste den Weg zum Probetraining auf dem Handy und prüfe, ob Kosten, Termine und Kontakt klar sind.']]];
-const switches=document.querySelectorAll('.switch button');switches.forEach((b,i)=>b.onclick=()=>{switches.forEach(x=>x.setAttribute('aria-pressed',x===b));q('#branche').href=i?'/local-seo-fitnessstudios-zuerich.html':'/local-seo-gastronomie-zuerich.html';q('#branche').textContent=i?'Local SEO für Fitnessstudios':'Local SEO für Gastronomie';q('#examples').innerHTML=sets[i].map(([h,p],j)=>'<details '+(j?'':'open')+'><summary>'+h+'</summary><p>'+p+'</p></details>').join('')});switches[0].click()
+const switches=document.querySelectorAll('.switch button');switches.forEach((b,i)=>b.onclick=()=>{switches.forEach(x=>x.setAttribute('aria-pressed',x===b));q('#branche').href=i?'/local-seo-fitnessstudios-zuerich.html':'/local-seo-gastronomie-zuerich.html';q('#branche').textContent=i?'Local SEO für Fitnessstudios':'Local SEO für Gastronomie';q('#examples').innerHTML=sets[i].map(([h,p],j)=>'<details '+(j?'':'open')+'><summary>'+h+'</summary><p>'+p+'</p></details>').join('')});const branch=q('#business-type'),pilot=q('#pilot-interest');
+function pick(i){
+ branch.selectedIndex=i;
+ pilot.closest('label').hidden=i!==0;
+ if(i!==0) pilot.checked=false;
+ q('[for="maps-restaurant"]').textContent=['Name und Ort des Lokals *','Name und Ort des Studios *','Betrieb und Ort *'][i];
+ q('#maps-restaurant').placeholder=['z. B. Café Seeblick, Zürich','z. B. Studio Nord, Zürich','Betriebsname, Ort'][i];
+}
+switches.forEach((b,i)=>b.addEventListener('click',()=>pick(i)));
+branch.onchange=()=>{const i=branch.selectedIndex;if(i<2)switches[i].click();else pick(i)};
+switches[new URLSearchParams(location.search).get('branche')==='fitness'?1:0].click();
+
 </script>
 <script src="aimpact-assistant.js?v=20261102-ohne-overlay" defer></script>
 
@@ -497,9 +552,24 @@ const switches=document.querySelectorAll('.switch button');switches.forEach((b,i
     const button = document.getElementById('maps-request-button');
     const status = document.getElementById('maps-request-status');
     let pending = false, submitted = false;
+    const tabs=q('#contact-tabs');
+    tabs.hidden=false;
+    function contact(){
+      const byPhone=tabs.querySelector(':checked').value==='Telefon';
+      email.disabled=q('#email-box').hidden=byPhone;
+      phone.disabled=q('#tel-box').hidden=!byPhone;
+      email.required=!byPhone;phone.required=byPhone;
+      email.setCustomValidity('');phone.setCustomValidity('');
+    }
+    tabs.onchange=contact;contact();
     const validContact = () => {
       const telephone = phone.value.trim();
-      if (!email.value.trim() && !/^[+()\d\s.-]{6,40}$/.test(telephone)) {
+      if (!phone.disabled) {
+        const digits=telephone.replace(/\D/g,'');
+        phone.setCustomValidity(/^\+?[\d ().-]+$/.test(telephone) && digits.length>=7 && digits.length<=15 ? '' : 'Bitte gib eine Telefonnummer mit 7 bis 15 Ziffern ein.');
+        return phone.reportValidity();
+      }
+      if (!email.value.trim()) {
         email.setCustomValidity('Bitte eine E-Mail-Adresse oder gültige Telefonnummer angeben.');
         return false;
       }
@@ -507,12 +577,13 @@ const switches=document.querySelectorAll('.switch button');switches.forEach((b,i
       return true;
     };
     email.addEventListener('input', () => email.setCustomValidity(''));
-    phone.addEventListener('input', () => email.setCustomValidity(''));
+    phone.addEventListener('input', () => phone.setCustomValidity(''));
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (pending || submitted) return;
-      if (!validContact()) { email.reportValidity(); email.focus(); return; }
+      if (!validContact()) return;
       if (!form.reportValidity()) return;
+      const selected=branch.selectedIndex;
       pending = true; button.disabled = true;
       status.textContent = 'Deine Anfrage wird gesendet …';
       try {
@@ -529,7 +600,12 @@ const switches=document.querySelectorAll('.switch button');switches.forEach((b,i
           });
         }
         status.textContent = 'Danke! Deine Maps-Check-Anfrage ist angekommen. Ich melde mich persönlich bei dir.';
-        document.getElementById('maps-checklist-thanks')?.removeAttribute('hidden');
+        const thanks=q('#maps-checklist-thanks');
+        if(selected===1) thanks.innerHTML='<strong>Dein Studio-Check</strong><br>1. Stehen die betreuten Zeiten im Profil?<br>2. Sind Preis und Ablauf des Probetrainings sichtbar?<br>3. Führt der Link direkt zur Terminwahl?<br><a href="/local-seo-fitnessstudios-zuerich.html">Weitere Tipps für Fitnessstudios</a>';
+        if(selected===2) thanks.innerHTML='<a href="/ratgeber.html">Zum kostenlosen Ratgeber für KMU</a>';
+        thanks.hidden=false;
+        for(const item of form.children) if(item!==status && item!==thanks)item.hidden=true;
+        status.tabIndex=-1;status.focus();
       } catch {
         status.textContent = 'Der Versand konnte nicht bestätigt werden. Deine Angaben bleiben erhalten. Alternativ schreibe direkt an info@aimpact.ch.';
       } finally { pending = false; button.disabled = submitted; }

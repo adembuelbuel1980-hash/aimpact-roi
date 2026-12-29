@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://aimpact.ch/</loc>
+    <loc>https://aimpact.ch/</loc><lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -15,7 +15,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url><loc>https://aimpact.ch/digital-marketing-zuerich.html</loc></url>
+  <url><loc>https://aimpact.ch/digital-marketing-zuerich.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://aimpact.ch/ki-automatisierung-zuerich.html</loc></url>
   <url><loc>https://aimpact.ch/webdesign-zuerich.html</loc></url>
   <url><loc>https://aimpact.ch/local-seo-fitnessstudios-zuerich.html</loc></url>
